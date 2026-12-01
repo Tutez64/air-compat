@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<!-- In AIR, the air.* classes are the runtime's: the library provides them everywhere else -->
+	<classpath path="src-air" unless="flash" />
+</project>

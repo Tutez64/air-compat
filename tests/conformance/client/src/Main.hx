@@ -56,6 +56,11 @@ class Main extends Sprite
 			stream.close();
 		}
 		haxe.Timer.delay(start, 100);
+		#elseif js
+		// In a browser, the page's query: index.html?host=...
+		var query = ~/[?&]host=([^&]+)/;
+		if (query.match(js.Browser.location.search)) host = StringTools.urlDecode(query.matched(1));
+		haxe.Timer.delay(start, 100);
 		#else
 		var args = Sys.args();
 		if (args.length > 0) host = args[0];
@@ -239,7 +244,7 @@ class Main extends Sprite
 		{
 			call("close-before-connect", "close()", function() ws.close());
 		}});
-		add({name: "close-unconnected", url: "ws://HOST:" + PLAIN_PORT + "/echo", crashesAir: "close() on a WebSocket never connected (access violation in Adobe AIR.dll, AIR 51.4.1)", beforeConnect: function(ws)
+		add({name: "close-unconnected", crashesAir: "close() on a WebSocket never connected (access violation in Adobe AIR.dll, AIR 51.4.1)", beforeConnect: function(ws)
 		{
 			call("close-unconnected", "close()", function() ws.close());
 			send(ws, "close-unconnected", WebSocket.fmtTEXT, "never connected");
@@ -314,20 +319,21 @@ class Main extends Sprite
 		var d:Dynamic = e;
 		var parts = ["event " + e.type, "class=" + shortClass(e), "bubbles=" + e.bubbles, "cancelable=" + e.cancelable];
 
+		// Through Reflect.getProperty: outside Flash, a property read on a Dynamic skips its getter
 		if (e.type == "websocketData")
 		{
-			parts.push("format=" + d.format);
-			var data:ByteArray = d.data;
+			parts.push("format=" + Reflect.getProperty(d, "format"));
+			var data:ByteArray = Reflect.getProperty(d, "data");
 			parts.push("data=" + describeBytes(data));
 			parts.push("position=" + data.position);
-			var text:Dynamic = d.stringData;
+			var text:Dynamic = Reflect.getProperty(d, "stringData");
 			parts.push("stringData=" + (text == null ? "null" : quote(text)));
 		}
 
-		if (Reflect.hasField(d, "text") || e.type == "ioError" || e.type == "securityError" || e.type == "certificateError")
+		if (e.type == "ioError" || e.type == "securityError" || e.type == "certificateError")
 		{
-			parts.push("text=" + quote(Std.string(d.text)));
-			parts.push("errorID=" + Std.string(d.errorID));
+			parts.push("text=" + quote(Std.string(Reflect.getProperty(d, "text"))));
+			parts.push("errorID=" + Std.string(Reflect.getProperty(d, "errorID")));
 		}
 
 		parts.push("closeReason=" + safe(function() return ws.closeReason));
@@ -375,6 +381,7 @@ class Main extends Sprite
 			return s.length > 30 ? "String(len=" + s.length + ")" : quote(s);
 		}
 		if (Std.isOfType(v, ByteArrayData)) return "ByteArray(len=" + (v : ByteArray).length + ")";
+		if (Std.isOfType(v, Float)) return "Number(" + Std.string(v) + ")";
 		return shortClass(v) + "(" + Std.string(v) + ")";
 	}
 
@@ -437,6 +444,8 @@ class Main extends Sprite
 		var l = "CLI|" + name + "|" + text;
 		#if flash
 		flash.Lib.trace(l);
+		#elseif js
+		js.Browser.console.log(l);
 		#else
 		Sys.println(l);
 		#end
@@ -446,7 +455,7 @@ class Main extends Sprite
 	{
 		#if air
 		flash.desktop.NativeApplication.nativeApplication.exit(0);
-		#else
+		#elseif sys
 		Sys.exit(0);
 		#end
 	}

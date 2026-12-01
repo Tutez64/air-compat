@@ -1,0 +1,15 @@
+{
+	"name": "air-compat",
+	"url": "https://github.com/Tutez64/air-compat",
+	"license": "MIT",
+	"tags": ["openfl", "lime", "air", "websocket", "cross"],
+	"description": "The APIs AIR added after 31, for OpenFL's other targets: air.net.WebSocket first",
+	"version": "0.1.0",
+	"releasenote": "air.net.WebSocket, over lime.net.WebSocket",
+	"contributors": ["Tutez64"],
+	"classPath": "src",
+	"dependencies": {
+		"openfl": "",
+		"lime": ""
+	}
+}

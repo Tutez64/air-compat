@@ -1,0 +1,12 @@
+# On HTML5, where lime.net.WebSocket is the browser's WebSocket, in addition to divergences.txt.
+# A browser decides these: it says no more than that a connection failed, and checks what AIR lets by.
+echo a browser refuses a WebSocket URL with a fragment: air-compat leaves it out of the request, which AIR sends
+client-ping a browser cannot send a ping: sendMessage(fmtPING) is dropped
+client-close-code a browser only sends 1000 and 3000 to 4999: close(999) closes with 1000, where AIR sends 999
+subprotocol-none a browser fails a connection whose server chose none of the subprotocols it offered; AIR connects
+subprotocol-unoffered a browser does not say why a connection failed: the ioError's text names the host, not the URL
+reject-400 a browser does not say why a connection failed: the ioError names the host, and no close follows the server's refusal
+reject-no-upgrade a browser does not say why a connection failed: the ioError names the host
+reject-bad-accept a browser does not say why a connection failed: the ioError names the host
+tls-reject a browser refuses a certificate it does not trust, with no certificateError to accept it: an ioError only
+tls-accept a browser refuses a certificate it does not trust, with no certificateError to accept it: an ioError only

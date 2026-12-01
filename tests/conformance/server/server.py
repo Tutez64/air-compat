@@ -49,6 +49,7 @@ class Conn:
         self.reader = reader
         self.writer = writer
         self.headers = headers
+        self.close_sent = False
 
     def log(self, text):
         log(self.scenario, text)
@@ -94,6 +95,7 @@ class Conn:
 
     async def close_frame(self, code=None, reason=b""):
         payload = b"" if code is None else struct.pack(">H", code) + reason
+        self.close_sent = True
         await self.send(8, payload)
 
     async def read_frame(self):
@@ -123,6 +125,7 @@ class Conn:
         connection after that many messages.
         """
         messages = 0
+        pending = None  # opcode and data of a fragmented message being received
         while True:
             frame = await self.read_frame()
             if frame is None:
@@ -133,7 +136,9 @@ class Conn:
             if opcode == 8:
                 code = struct.unpack(">H", payload[:2])[0] if len(payload) >= 2 else None
                 self.log("recv close masked=%s code=%s reason=%r" % (masked, code, payload[2:].decode("utf-8", "replace")))
-                await self.close_frame(code)
+                # The answer to the client's close, unless this close is the answer to the server's
+                if not self.close_sent:
+                    await self.close_frame(code)
                 self.writer.close()
                 return
             text = payload.decode("utf-8", "replace") if opcode == 1 else None
@@ -141,7 +146,17 @@ class Conn:
                                                         " text=%r" % text[:40] if text is not None else ""))
             if opcode == 9:
                 await self.send(10, payload)
-            elif opcode in (1, 2) and echo:
+                continue
+            if opcode in (1, 2) and not fin:
+                pending = (opcode, payload)
+                continue
+            if opcode == 0 and pending is not None:
+                pending = (pending[0], pending[1] + payload)
+                if not fin:
+                    continue
+                opcode, payload = pending
+                pending = None
+            if opcode in (1, 2) and echo:
                 await self.send(opcode, payload)
             messages += 1
             if close_after is not None and messages >= close_after:
@@ -159,7 +174,7 @@ async def scenario(conn, name):
     s = conn.send
 
     if name in ("echo", "client-ping", "client-pong", "client-close", "client-close-code", "send-types",
-                "send-before-connect", "close-before-connect", "send-after-close", "big", "sizes",
+                "send-before-connect", "close-before-connect", "close-unconnected", "send-after-close", "big", "sizes",
                 "tls-reject", "tls-accept"):
         await h()
         await conn.serve()
@@ -278,9 +293,10 @@ async def handle(reader, writer, tls):
     name = path.lstrip("/").split("?")[0] or "echo"
     conn = Conn(name, reader, writer, headers)
     conn.log("connect tls=%s request=%s %s" % (tls, method, path))
-    conn.log("headers upgrade=%r connection=%r version=%r protocol=%r origin=%r" % (
+    conn.log("headers upgrade=%r connection=%r version=%r protocol=%r" % (
         headers.get("upgrade"), headers.get("connection"), headers.get("sec-websocket-version"),
-        headers.get("sec-websocket-protocol"), headers.get("origin")))
+        headers.get("sec-websocket-protocol")))
+    conn.log("origin %r" % headers.get("origin"))
     try:
         await scenario(conn, name)
     except ConnectionError as e:

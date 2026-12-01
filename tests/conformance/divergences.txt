@@ -1,0 +1,24 @@
+# Scenarios where air-compat differs from AIR 51.4.1 on purpose, with why. compare.py reports them
+# without failing. Each is either a fault of AIR's that air-compat does not reproduce, a protocol
+# error AIR lets through and RFC 6455 does not, or something lime.net.WebSocket cannot do.
+#
+# AIR's faults
+server-text AIR drops a text message from the server that is not ASCII ("héllo 🎉" never arrives); air-compat delivers it
+server-fragmented AIR puts a ping sent between the fragments of a message into the message's data, and loses the fragment after it; air-compat answers the ping and delivers the message whole
+server-close-empty AIR throws EOFError #2030 from its own handler for a close frame without a code; air-compat dispatches close
+close-unconnected AIR crashes (access violation in Adobe AIR.dll) on close() before connect(); air-compat throws IOError #2002, as for a closed WebSocket
+send-before-connect AIR writes a message sent before the connection is open ahead of its HTTP request; air-compat drops it
+close-before-connect AIR writes the close frame of a close() before the connection is open ahead of its HTTP request, and still connects; air-compat goes on connecting without it
+# Protocol errors AIR lets through, which air-compat (Lime) answers by closing with 1002 or 1007
+server-bad-utf8 a text message that is not UTF-8: AIR drops it silently, air-compat closes with 1007
+server-ping-too-long a ping over 125 bytes: AIR answers it, air-compat closes with 1002
+server-masked a masked frame from the server: AIR unmasks it, air-compat closes with 1002
+server-rsv a frame with a reserved bit set: AIR delivers it, air-compat closes with 1002
+server-bad-opcode a frame of a reserved opcode: AIR ignores it, air-compat closes with 1002
+# What Lime does differently, or cannot do
+*origin Lime sends an Origin header (http://<host>/); AIR sends none
+big Lime splits a message into frames of 64 KiB; AIR sends one frame
+send-types sendMessage with a reserved opcode: AIR sends the frame, Lime cannot, and air-compat drops it
+client-pong sendMessage(fmtPONG): AIR sends a pong nobody asked for, lime.net.WebSocket cannot (no pong()), and air-compat drops it
+tls-reject the certificateError's text is Lime's ("X509 - Certificate verification failed..."), not AIR's ("Certificate for socket server is self-signed"): Lime does not say why a certificate failed
+tls-accept the certificateError's text, as for tls-reject

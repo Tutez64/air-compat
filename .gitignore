@@ -1,4 +1,7 @@
 bin/
 tests/conformance/client/bin/
+tests/conformance/client/.haxelib/
 tests/conformance/server/selfsigned.*
 __pycache__/
+.haxelib/
+.idea/

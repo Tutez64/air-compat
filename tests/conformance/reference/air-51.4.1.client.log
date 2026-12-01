@@ -15,8 +15,8 @@ CLI|send-types|call sendMessage(2, "binary from a String")
 CLI|send-types|call sendMessage(1, "")
 CLI|send-types|call sendMessage(1, null)
 CLI|send-types|throw in sendMessage(1, null): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
-CLI|send-types|call sendMessage(1, TInt(42))
-CLI|send-types|throw in sendMessage(1, TInt(42)): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
+CLI|send-types|call sendMessage(1, Number(42))
+CLI|send-types|throw in sendMessage(1, Number(42)): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
 CLI|send-types|call sendMessage(3, "reserved opcode")
 CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=18 hex=746578742066726f6d206120537472696e67 adler=400c06b2 position=0 stringData="text from a String" closeReason="-1" protocol=null
 CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=21 hex=746578742066726f6d206120427974654172726179 adler=558307ce position=0 stringData="text from a ByteArray" closeReason="-1" protocol=null

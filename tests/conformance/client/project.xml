@@ -8,8 +8,10 @@
 	<source path="src" />
 
 	<haxelib name="openfl" />
-	<!-- In AIR, air.net.WebSocket is the runtime's: the library is for the other targets -->
-	<haxelib name="air-compat" unless="air" />
+	<!-- The library from this checkout, as its haxelib.json and include.xml set it: in AIR,
+	     air.net.WebSocket is the runtime's -->
+	<classpath path="../../../src" />
+	<classpath path="../../../src-air" unless="flash" />
 
-	<haxedef name="no-traces" unless="flash" />
+	<haxedef name="no-traces" unless="flash || aircompat_debug" />
 </project>
