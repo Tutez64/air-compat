@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="AirCompatConformance" package="org.aircompat.conformance" version="1.0.0" company="air-compat" />
+	<!-- Haxe takes a Flash Player version here: 40 writes SWF 51, which AIR 51 needs for its WebSocket -->
+	<app main="Main" file="AirCompatConformance" path="bin" swf-version="40" />
+	<window width="200" height="100" background="#FFFFFF" hidden="true" unless="html5" />
+
+	<source path="src" />
+
+	<haxelib name="openfl" />
+	<!-- In AIR, air.net.WebSocket is the runtime's: the library is for the other targets -->
+	<haxelib name="air-compat" unless="air" />
+
+	<haxedef name="no-traces" unless="flash" />
+</project>

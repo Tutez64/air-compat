@@ -1,0 +1,211 @@
+CLI|RUN|host=192.168.100.1 scenarios=47
+CLI|echo|begin
+CLI|echo|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|echo|call sendMessage(1, "hello")
+CLI|echo|call sendMessage(2, ByteArray(len=5))
+CLI|echo|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=5 hex=68656c6c6f adler=062c0215 position=0 stringData="hello" closeReason="-1" protocol=null
+CLI|echo|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=5 hex=000102feff adler=030a0201 position=0 stringData=null closeReason="-1" protocol=null
+CLI|echo|end
+CLI|send-types|begin
+CLI|send-types|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|send-types|call sendMessage(1, "text from a String")
+CLI|send-types|call sendMessage(1, ByteArray(len=21))
+CLI|send-types|call sendMessage(2, ByteArray(len=23))
+CLI|send-types|call sendMessage(2, "binary from a String")
+CLI|send-types|call sendMessage(1, "")
+CLI|send-types|call sendMessage(1, null)
+CLI|send-types|throw in sendMessage(1, null): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
+CLI|send-types|call sendMessage(1, TInt(42))
+CLI|send-types|throw in sendMessage(1, TInt(42)): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
+CLI|send-types|call sendMessage(3, "reserved opcode")
+CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=18 hex=746578742066726f6d206120537472696e67 adler=400c06b2 position=0 stringData="text from a String" closeReason="-1" protocol=null
+CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=21 hex=746578742066726f6d206120427974654172726179 adler=558307ce position=0 stringData="text from a ByteArray" closeReason="-1" protocol=null
+CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=23 hex=62696e6172792066726f6d206120427974654172726179 adler=6673088e position=0 stringData=null closeReason="-1" protocol=null
+CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=20 hex=62696e6172792066726f6d206120537472696e67 adler=4ebc0772 position=0 stringData=null closeReason="-1" protocol=null
+CLI|send-types|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=0 hex= adler=00000001 position=0 stringData="" closeReason="-1" protocol=null
+CLI|send-types|end
+CLI|sizes|begin
+CLI|sizes|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|sizes|call sendMessage(1, String(len=125))
+CLI|sizes|call sendMessage(1, String(len=126))
+CLI|sizes|call sendMessage(1, String(len=65535))
+CLI|sizes|call sendMessage(1, String(len=65536))
+CLI|sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=125 hex=616161616161616161616161616161616161616161616161. adler=a9052f5e position=0 stringData="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.(125)" closeReason="-1" protocol=null
+CLI|sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=126 hex=616161616161616161616161616161616161616161616161. adler=d8c42fbf position=0 stringData="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.(126)" closeReason="-1" protocol=null
+CLI|sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=65535 hex=616161616161616161616161616161616161616161616161. adler=27d7054f position=0 stringData="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.(65535)" closeReason="-1" protocol=null
+CLI|sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=65536 hex=616161616161616161616161616161616161616161616161. adler=2d8705b0 position=0 stringData="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.(65536)" closeReason="-1" protocol=null
+CLI|sizes|end
+CLI|big|begin
+CLI|big|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|big|call sendMessage(2, ByteArray(len=1048576))
+CLI|big|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=1048576 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=fac95782 position=0 stringData=null closeReason="-1" protocol=null
+CLI|big|end
+CLI|server-text|begin
+CLI|server-text|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-text|end
+CLI|server-text-empty|begin
+CLI|server-text-empty|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-text-empty|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=0 hex= adler=00000001 position=0 stringData="" closeReason="-1" protocol=null
+CLI|server-text-empty|end
+CLI|server-binary|begin
+CLI|server-binary|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-binary|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=256 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=adf67f81 position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-binary|end
+CLI|server-sizes|begin
+CLI|server-sizes|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=125 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=f8351e47 position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=126 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=17081ec4 position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=65535 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=76e7fc24 position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-sizes|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=65536 hex=000102030405060708090a0b0c0d0e0f1011121314151617. adler=7332fc3c position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-sizes|end
+CLI|server-fragmented|begin
+CLI|server-fragmented|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-fragmented|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=10 hex=667261676d656e746564 adler=16aa041e position=0 stringData="fragmented" closeReason="-1" protocol=null
+CLI|server-fragmented|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=2 data=len=5 hex=01026d6964 adler=028f013e position=0 stringData=null closeReason="-1" protocol=null
+CLI|server-fragmented|end
+CLI|server-bad-utf8|begin
+CLI|server-bad-utf8|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-bad-utf8|end
+CLI|server-ping|begin
+CLI|server-ping|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-ping|end
+CLI|server-pong|begin
+CLI|server-pong|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-pong|end
+CLI|server-ping-too-long|begin
+CLI|server-ping-too-long|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-ping-too-long|end
+CLI|client-ping|begin
+CLI|client-ping|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-ping|call sendMessage(9, "xyz")
+CLI|client-ping|call sendMessage(9, null)
+CLI|client-ping|throw in sendMessage(9, null): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
+CLI|client-ping|end
+CLI|client-pong|begin
+CLI|client-pong|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-pong|call sendMessage(10, "unsolicited")
+CLI|client-pong|end
+CLI|client-close-frame|begin
+CLI|client-close-frame|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-close-frame|call sendMessage(8, null)
+CLI|client-close-frame|throw in sendMessage(8, null): ArgumentError errorID=1508 message="Error #1508: The value specified for argument data is invalid."
+CLI|client-close-frame|end
+CLI|client-close|begin
+CLI|client-close|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-close|call close()
+CLI|client-close|call close() again
+CLI|client-close|throw in close() again: IOError errorID=2002 message="Error #2002: Operation attempted on invalid socket."
+CLI|client-close|call sendMessage(1, "after close")
+CLI|client-close|throw in sendMessage(1, "after close"): IOError errorID=2002 message="Error #2002: Operation attempted on invalid socket."
+CLI|client-close|end
+CLI|client-close-code|begin
+CLI|client-close-code|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-close-code|call close(3000)
+CLI|client-close-code|end
+CLI|client-close-bad-code|begin
+CLI|client-close-bad-code|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|client-close-bad-code|call close(999)
+CLI|client-close-bad-code|end
+CLI|server-close|begin
+CLI|server-close|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-close|event close class=Event bubbles=false cancelable=false closeReason="4001" protocol=null
+CLI|server-close|end
+CLI|server-close-empty|begin
+CLI|server-close-empty|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-close-empty|uncaught EOFError errorID=2030 message="Error #2030: End of file was encountered."
+CLI|server-close-empty|end
+CLI|server-drop|begin
+CLI|server-drop|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-drop|event close class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-drop|end
+CLI|server-drop-mid-message|begin
+CLI|server-drop-mid-message|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-drop-mid-message|event close class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-drop-mid-message|end
+CLI|send-before-connect|begin
+CLI|send-before-connect|call sendMessage(1, "too early")
+CLI|send-before-connect|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|send-before-connect|end
+CLI|close-before-connect|begin
+CLI|close-before-connect|call close()
+CLI|close-before-connect|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|close-before-connect|end
+CLI|close-unconnected|begin
+CLI|close-unconnected|skipped in AIR, which crashes: close() on a WebSocket never connected (access violation in Adobe AIR.dll, AIR 51.4.1)
+CLI|close-unconnected|end
+CLI|connect-twice|begin
+CLI|connect-twice|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|connect-twice|call connect() again
+CLI|connect-twice|throw in connect() again: IllegalOperationError errorID=2082 message="Error #2082: Connect failed because the object is already connected."
+CLI|connect-twice|end
+CLI|subprotocol|begin
+CLI|subprotocol|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol="chat.v1"
+CLI|subprotocol|end
+CLI|subprotocol-none|begin
+CLI|subprotocol-none|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|subprotocol-none|end
+CLI|subprotocol-unoffered|begin
+CLI|subprotocol-unoffered|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: ws://192.168.100.1:8765/subprotocol-unoffered" errorID=2031 closeReason="-1" protocol=null
+CLI|subprotocol-unoffered|end
+CLI|protocol-setter|begin
+CLI|protocol-setter|call protocol = chat.v3
+CLI|protocol-setter|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol="chat.v3"
+CLI|protocol-setter|end
+CLI|reject-400|begin
+CLI|reject-400|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: ws://192.168.100.1:8765/reject-400" errorID=2031 closeReason="-1" protocol=null
+CLI|reject-400|event close class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|reject-400|end
+CLI|reject-no-upgrade|begin
+CLI|reject-no-upgrade|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: ws://192.168.100.1:8765/reject-no-upgrade" errorID=2031 closeReason="-1" protocol=null
+CLI|reject-no-upgrade|end
+CLI|reject-bad-accept|begin
+CLI|reject-bad-accept|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: ws://192.168.100.1:8765/reject-bad-accept" errorID=2031 closeReason="-1" protocol=null
+CLI|reject-bad-accept|end
+CLI|query|begin
+CLI|query|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|query|end
+CLI|no-path|begin
+CLI|no-path|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|no-path|end
+CLI|server-masked|begin
+CLI|server-masked|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-masked|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=6 hex=6d61736b6564 adler=08b40276 position=0 stringData="masked" closeReason="-1" protocol=null
+CLI|server-masked|end
+CLI|server-bad-opcode|begin
+CLI|server-bad-opcode|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-bad-opcode|end
+CLI|server-rsv|begin
+CLI|server-rsv|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|server-rsv|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=3 hex=727376 adler=02b5015c position=0 stringData="rsv" closeReason="-1" protocol=null
+CLI|server-rsv|end
+CLI|refused|begin
+CLI|refused|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: 192.168.100.1" errorID=2031 closeReason="-1" protocol=null
+CLI|refused|end
+CLI|dns|begin
+CLI|dns|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: nonexistent.invalid" errorID=2031 closeReason="-1" protocol=null
+CLI|dns|end
+CLI|bad-url-http|begin
+CLI|bad-url-http|throw in connect: ArgumentError errorID=2147 message="Error #2147: Forbidden protocol in URL http://192.168.100.1:8765/echo."
+CLI|bad-url-http|end
+CLI|bad-url-garbage|begin
+CLI|bad-url-garbage|throw in connect: ArgumentError errorID=2147 message="Error #2147: Forbidden protocol in URL not a url."
+CLI|bad-url-garbage|end
+CLI|bad-url-no-host|begin
+CLI|bad-url-no-host|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error." errorID=2031 closeReason="-1" protocol=null
+CLI|bad-url-no-host|end
+CLI|bad-url-port|begin
+CLI|bad-url-port|throw in connect: SecurityError errorID=2003 message="Error #2003: Invalid socket port number specified."
+CLI|bad-url-port|end
+CLI|tls-reject|begin
+CLI|tls-reject|event certificateError class=SecurityErrorEvent bubbles=false cancelable=true text="Certificate for socket server is self-signed" errorID=0 closeReason="-1" protocol=null
+CLI|tls-reject|event ioError class=IOErrorEvent bubbles=false cancelable=false text="Error #2031: Socket Error. URL: 192.168.100.1" errorID=2031 closeReason="-1" protocol=null
+CLI|tls-reject|end
+CLI|tls-accept|begin
+CLI|tls-accept|event certificateError class=SecurityErrorEvent bubbles=false cancelable=true text="Certificate for socket server is self-signed" errorID=0 closeReason="-1" protocol=null
+CLI|tls-accept|preventDefault
+CLI|tls-accept|event connect class=Event bubbles=false cancelable=false closeReason="-1" protocol=null
+CLI|tls-accept|call sendMessage(1, "over tls")
+CLI|tls-accept|event websocketData class=WebSocketEvent bubbles=false cancelable=false format=1 data=len=8 hex=6f76657220746c73 adler=0e790330 position=0 stringData="over tls" closeReason="-1" protocol=null
+CLI|tls-accept|end
+CLI|RUN|done
+grep: (entrée standard) : fichiers binaires correspondent

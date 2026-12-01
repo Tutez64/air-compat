@@ -1,0 +1,136 @@
+SRV|echo|connect tls=False request=GET /echo
+SRV|echo|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|echo|recv text fin=True masked=True len=5 hex=68656c6c6f text='hello'
+SRV|echo|recv binary fin=True masked=True len=5 hex=000102feff
+SRV|send-types|connect tls=False request=GET /send-types
+SRV|send-types|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|send-types|recv text fin=True masked=True len=18 hex=746578742066726f6d206120537472696e67 text='text from a String'
+SRV|send-types|recv text fin=True masked=True len=21 hex=746578742066726f6d206120427974654172726179 text='text from a ByteArray'
+SRV|send-types|recv binary fin=True masked=True len=23 hex=62696e6172792066726f6d206120427974654172726179
+SRV|send-types|recv binary fin=True masked=True len=20 hex=62696e6172792066726f6d206120537472696e67
+SRV|send-types|recv text fin=True masked=True len=0 hex= text=''
+SRV|send-types|recv op3 fin=True masked=True len=15 hex=7265736572766564206f70636f6465
+SRV|sizes|connect tls=False request=GET /sizes
+SRV|sizes|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|sizes|recv text fin=True masked=True len=125 hex=616161616161616161616161616161616161616161616161… text='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+SRV|sizes|recv text fin=True masked=True len=126 hex=616161616161616161616161616161616161616161616161… text='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+SRV|sizes|recv text fin=True masked=True len=65535 hex=616161616161616161616161616161616161616161616161… text='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+SRV|sizes|recv text fin=True masked=True len=65536 hex=616161616161616161616161616161616161616161616161… text='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+SRV|big|connect tls=False request=GET /big
+SRV|big|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|big|recv binary fin=True masked=True len=1048576 hex=000102030405060708090a0b0c0d0e0f1011121314151617…
+SRV|server-text|connect tls=False request=GET /server-text
+SRV|server-text|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-text-empty|connect tls=False request=GET /server-text-empty
+SRV|server-text-empty|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-binary|connect tls=False request=GET /server-binary
+SRV|server-binary|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-sizes|connect tls=False request=GET /server-sizes
+SRV|server-sizes|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-fragmented|connect tls=False request=GET /server-fragmented
+SRV|server-fragmented|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-bad-utf8|connect tls=False request=GET /server-bad-utf8
+SRV|server-bad-utf8|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-ping|connect tls=False request=GET /server-ping
+SRV|server-ping|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-ping|recv pong fin=True masked=True len=3 hex=616263
+SRV|server-pong|connect tls=False request=GET /server-pong
+SRV|server-pong|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-ping-too-long|connect tls=False request=GET /server-ping-too-long
+SRV|server-ping-too-long|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-ping-too-long|recv pong fin=True masked=True len=126 hex=707070707070707070707070707070707070707070707070…
+SRV|client-ping|connect tls=False request=GET /client-ping
+SRV|client-ping|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-ping|recv ping fin=True masked=True len=3 hex=78797a
+SRV|client-pong|connect tls=False request=GET /client-pong
+SRV|client-pong|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-pong|recv pong fin=True masked=True len=11 hex=756e736f6c696369746564
+SRV|client-close|connect tls=False request=GET /client-close
+SRV|client-close|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-close|connect tls=False request=GET /client-close
+SRV|client-close|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-close|recv close masked=True code=1000 reason=''
+SRV|client-close-code|connect tls=False request=GET /client-close-code
+SRV|client-close-code|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-close-code|recv close masked=True code=3000 reason=''
+SRV|client-close-code|connect tls=False request=GET /client-close-code
+SRV|client-close-code|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|client-close-code|recv close masked=True code=999 reason=''
+SRV|server-close|connect tls=False request=GET /server-close
+SRV|server-close|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-close|recv close masked=True code=4001 reason='bye'
+SRV|server-close-empty|connect tls=False request=GET /server-close-empty
+SRV|server-close-empty|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-drop|connect tls=False request=GET /server-drop
+SRV|server-drop|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-drop-mid-message|connect tls=False request=GET /server-drop-mid-message
+SRV|server-drop-mid-message|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|send-before-connect|connect tls=False request=ÇsÞ³hþ¢u²¾GET /send-before-connect
+SRV|send-before-connect|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|close-before-connect|connect tls=False request=ôRqz÷ºGET /close-before-connect
+SRV|close-before-connect|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|echo|connect tls=False request=GET /echo
+SRV|echo|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|subprotocol|connect tls=False request=GET /subprotocol
+SRV|subprotocol|headers upgrade='websocket' connection='Upgrade' version='13' protocol='chat.v2, chat.v1' origin=None
+SRV|subprotocol|offered protocols 'chat.v2, chat.v1'
+SRV|subprotocol-none|connect tls=False request=GET /subprotocol-none
+SRV|subprotocol-none|headers upgrade='websocket' connection='Upgrade' version='13' protocol='chat.v1' origin=None
+SRV|subprotocol-none|offered protocols 'chat.v1'
+SRV|subprotocol-unoffered|connect tls=False request=GET /subprotocol-unoffered
+SRV|subprotocol-unoffered|headers upgrade='websocket' connection='Upgrade' version='13' protocol='chat.v1' origin=None
+SRV|subprotocol-unoffered|offered protocols 'chat.v1'
+SRV|subprotocol-none|connect tls=False request=GET /subprotocol-none
+SRV|subprotocol-none|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|subprotocol-none|offered protocols None
+SRV|reject-400|connect tls=False request=GET /reject-400
+SRV|reject-400|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|reject-no-upgrade|connect tls=False request=GET /reject-no-upgrade
+SRV|reject-no-upgrade|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|reject-bad-accept|connect tls=False request=GET /reject-bad-accept
+SRV|reject-bad-accept|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|echo|connect tls=False request=GET /echo?x=1&y=two#fragment
+SRV|echo|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|echo|connect tls=False request=GET /
+SRV|echo|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-masked|connect tls=False request=GET /server-masked
+SRV|server-masked|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-bad-opcode|connect tls=False request=GET /server-bad-opcode
+SRV|server-bad-opcode|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|server-rsv|connect tls=False request=GET /server-rsv
+SRV|server-rsv|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|tls-accept|connect tls=True request=GET /tls-accept
+SRV|tls-accept|headers upgrade='websocket' connection='Upgrade' version='13' protocol=None origin=None
+SRV|tls-accept|recv text fin=True masked=True len=8 hex=6f76657220746c73 text='over tls'
+SRV|tls-accept|eof
+SRV|server-rsv|eof
+SRV|server-bad-opcode|eof
+SRV|server-masked|eof
+SRV|echo|eof
+SRV|echo|eof
+SRV|reject-bad-accept|eof
+SRV|reject-no-upgrade|eof
+SRV|subprotocol-none|eof
+SRV|subprotocol-unoffered|eof
+SRV|subprotocol-none|eof
+SRV|subprotocol|eof
+SRV|echo|eof
+SRV|close-before-connect|eof
+SRV|send-before-connect|eof
+SRV|server-close-empty|eof
+SRV|client-close|eof
+SRV|client-pong|eof
+SRV|client-ping|eof
+SRV|server-ping-too-long|eof
+SRV|server-pong|eof
+SRV|server-ping|eof
+SRV|server-bad-utf8|eof
+SRV|server-fragmented|eof
+SRV|server-sizes|eof
+SRV|server-binary|eof
+SRV|server-text-empty|eof
+SRV|server-text|eof
+SRV|big|eof
+SRV|sizes|eof
+SRV|send-types|eof
+SRV|echo|eof

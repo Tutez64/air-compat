@@ -1,0 +1,4 @@
+bin/
+tests/conformance/client/bin/
+tests/conformance/server/selfsigned.*
+__pycache__/

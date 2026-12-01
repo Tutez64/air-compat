@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- For adl: AIR 51's namespace, without which air.net.WebSocket (an AIR 51 API) is not visible. -->
+<application xmlns="http://ns.adobe.com/air/application/51.4">
+	<id>org.aircompat.conformance</id>
+	<versionNumber>1.0.0</versionNumber>
+	<filename>AirCompatConformance</filename>
+	<name>AirCompatConformance</name>
+	<initialWindow>
+		<content>AirCompatConformance.swf</content>
+		<visible>false</visible>
+		<width>200</width>
+		<height>100</height>
+	</initialWindow>
+	<supportedProfiles>desktop extendedDesktop</supportedProfiles>
+</application>
