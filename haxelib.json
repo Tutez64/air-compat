@@ -4,8 +4,8 @@
 	"license": "MIT",
 	"tags": ["openfl", "lime", "air", "websocket", "zip", "crypto", "cross"],
 	"description": "The APIs AIR added after 31, for OpenFL's other targets: WebSocket, Digest, Encryption, ZipArchive",
-	"version": "0.2.0",
-	"releasenote": "air.security.Digest and Encryption, air.utils.ZipArchive and ZipEntry",
+	"version": "0.1.0",
+	"releasenote": "First release: air.net.WebSocket (client), air.security.Digest and Encryption, air.utils.ZipArchive and ZipEntry, checked against AIR 51.4",
 	"contributors": ["Tutez64"],
 	"classPath": "src",
 	"dependencies": {
