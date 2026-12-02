@@ -378,9 +378,10 @@ class Main extends Sprite
 				{
 					var a = Encryption.getRandomBytes(n);
 					var b = Encryption.getRandomBytes(n);
+					// Two draws are compared from 16 bytes: one byte comes out the same once in 256
 					var same = a.length == b.length;
 					if (same) for (i in 0...a.length) if (a[i] != b[i]) { same = false; break; }
-					return "length=" + a.length + " position=" + a.position + (n > 0 ? " twiceSame=" + same : "");
+					return "length=" + a.length + " position=" + a.position + (n >= 16 ? " twiceSame=" + same : "");
 				});
 			}
 			call("getRandomBytes(-1)", function() return "length=" + Encryption.getRandomBytes(cast -1).length);

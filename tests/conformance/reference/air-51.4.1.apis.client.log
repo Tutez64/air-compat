@@ -128,7 +128,7 @@ CLI|encryption-decrypt|garbage 16 -> len=16 a8a0aa6f2385c3c2111ef212fe377c10
 CLI|encryption-decrypt|garbage 32 -> len=32 a8a0aa6f2385c3c2111ef212fe377c108661b499b07711469fc177f9e0a5f6bc
 CLI|encryption-decrypt|end
 CLI|encryption-random|getRandomBytes(0) -> length=0 position=0
-CLI|encryption-random|getRandomBytes(1) -> length=1 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(1) -> length=1 position=0
 CLI|encryption-random|getRandomBytes(16) -> length=16 position=0 twiceSame=false
 CLI|encryption-random|getRandomBytes(1000) -> length=1000 position=0 twiceSame=false
 CLI|encryption-random|getRandomBytes(65536) -> length=65536 position=0 twiceSame=false
