@@ -16,9 +16,9 @@ server-masked a masked frame from the server: AIR unmasks it, air-compat closes 
 server-rsv a frame with a reserved bit set: AIR delivers it, air-compat closes with 1002
 server-bad-opcode a frame of a reserved opcode: AIR ignores it, air-compat closes with 1002
 # What Lime does differently, or cannot do
-*origin Lime sends an Origin header (http://<host>/); AIR sends none
+*origin wsproto 1.1.2, under Lime's native WebSocket, sends an Origin header (http://127.0.0.1/), which AIR does not and which a server checking it refuses; wsproto without one is DimensionscapeOrg/wsproto's bugfix/client-without-origin
 big Lime splits a message into frames of 64 KiB; AIR sends one frame
 send-types sendMessage with a reserved opcode: AIR sends the frame, Lime cannot, and air-compat drops it
-client-pong sendMessage(fmtPONG): AIR sends a pong nobody asked for, lime.net.WebSocket cannot (no pong()), and air-compat drops it
+client-pong sendMessage(fmtPONG): AIR sends a pong nobody asked for; with a Lime whose WebSocket has no pong() (8.4.0), air-compat drops it
 tls-reject the certificateError's text is Lime's ("X509 - Certificate verification failed..."), not AIR's ("Certificate for socket server is self-signed"): Lime does not say why a certificate failed
 tls-accept the certificateError's text, as for tls-reject

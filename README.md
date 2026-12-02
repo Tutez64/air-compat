@@ -46,7 +46,8 @@ default is prevented.
 Where they differ, `tests/conformance/divergences.txt` says why. Mostly, AIR's own faults are not
 reproduced (a text message that is not ASCII never arrives in AIR, a close frame without a code
 throws from the runtime, `close()` before `connect()` crashes it), protocol errors AIR lets through
-close the connection as RFC 6455 has it, and Lime cannot send an unsolicited pong.
+close the connection as RFC 6455 has it, and a pong nobody asked for needs a Lime whose WebSocket
+has `pong()`, which Lime 8.4.0 does not.
 
 Not available: `startServer`, which serves WebSocket over a socket a `ServerSocket` accepted.
 

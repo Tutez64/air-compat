@@ -125,8 +125,8 @@ class WebSocket extends EventDispatcher
 		a ping (`fmtPING`), or a close (`fmtCLOSE`). Before the connection is open, the message is
 		dropped, as in AIR; once it is closed, `IOError` #2002 is thrown.
 
-		Lime cannot send a pong nobody asked for, nor a frame of a reserved opcode, which AIR does:
-		those are dropped.
+		A pong nobody asked for needs a Lime with `lime.net.WebSocket.pong`, and is dropped without
+		one. A frame of a reserved opcode, which AIR sends, is dropped: Lime cannot send one.
 	**/
 	public function sendMessage(opcode:UInt, data:Dynamic):Void
 	{
@@ -163,6 +163,10 @@ class WebSocket extends EventDispatcher
 				__socket.send(bytes);
 			case fmtPING:
 				__socket.ping(bytes);
+			case fmtPONG:
+				// lime.net.WebSocket.pong is newer than Lime 8.4.0: without it, the pong is dropped
+				var pong = Reflect.field(__socket, "pong");
+				if (pong != null) Reflect.callMethod(__socket, pong, [bytes]);
 			case fmtCLOSE:
 				__state = CLOSED;
 				__socket.close(bytes.length >= 2 ? (bytes.get(0) << 8) | bytes.get(1) : 1000,
