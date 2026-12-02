@@ -33,6 +33,9 @@ def load(prefix):
     scenarios = collections.OrderedDict()
     for suffix in ("client", "server"):
         path = "%s.%s.log" % (prefix, suffix)
+        # A run with no server (the APIs that are not network ones) has no server log
+        if not os.path.exists(path):
+            continue
         for raw in open(path, encoding="utf-8", errors="replace"):
             line = normalise(raw)
             if not (line.startswith("CLI|") or line.startswith("SRV|")):

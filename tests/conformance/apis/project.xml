@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="AirCompatApis" package="org.aircompat.apis" version="1.0.0" company="air-compat" />
+	<!-- Haxe takes a Flash Player version here: 40 writes SWF 51, which AIR 51's APIs need -->
+	<app main="Main" file="AirCompatApis" path="bin" swf-version="40" />
+	<window width="200" height="100" background="#FFFFFF" hidden="true" unless="html5" />
+
+	<source path="src" />
+	<!-- In AIR the classes are the runtime's: Lime has no externs for them -->
+	<source path="externs" if="flash" />
+
+	<haxelib name="openfl" />
+	<!-- The library from this checkout, as its haxelib.json and include.xml set it -->
+	<classpath path="../../../src" />
+	<classpath path="../../../src-air" unless="flash" />
+
+	<haxedef name="no-traces" unless="flash" />
+</project>

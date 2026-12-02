@@ -1,0 +1,386 @@
+CLI|RUN|scenarios=62
+CLI|digest-constants|MD5="MD5" SHA1="SHA-1" SHA256="SHA-256" SHA512="SHA-512"
+CLI|digest-constants|end
+CLI|digest-hash-MD5|in=0 out=d41d8cd98f00b204e9800998ecf8427e position=0 input.position=0
+CLI|digest-hash-MD5|in=3 out=900150983cd24fb0d6963f7d28e17f72 position=0 input.position=0
+CLI|digest-hash-MD5|in=1000 out=a24f1e3ef66950e1327f210e3997ba2c position=0 input.position=0
+CLI|digest-hash-MD5|in=200000 out=415d6e662118c229c6ad3f950c24702a position=0 input.position=0
+CLI|digest-hash-MD5|end
+CLI|digest-hash-SHA-1|in=0 out=da39a3ee5e6b4b0d3255bfef95601890afd80709 position=0 input.position=0
+CLI|digest-hash-SHA-1|in=3 out=a9993e364706816aba3e25717850c26c9cd0d89d position=0 input.position=0
+CLI|digest-hash-SHA-1|in=1000 out=c9c960a0b925474fab83942cc27d504fc24ac37b position=0 input.position=0
+CLI|digest-hash-SHA-1|in=200000 out=4fa3b414b52f18a8b007acc492540659f310282d position=0 input.position=0
+CLI|digest-hash-SHA-1|end
+CLI|digest-hash-SHA-256|in=0 out=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 position=0 input.position=0
+CLI|digest-hash-SHA-256|in=3 out=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad position=0 input.position=0
+CLI|digest-hash-SHA-256|in=1000 out=4e4c294b331f7a2099a379bec34b9f9fc03dc46ab465d998f4d683da53487e6d position=0 input.position=0
+CLI|digest-hash-SHA-256|in=200000 out=e24bc62381f1224fbbb74688663f8f9743b9680b193edd666835e97b06e730eb position=0 input.position=0
+CLI|digest-hash-SHA-256|end
+CLI|digest-hash-SHA-512|in=0 out=len=64 cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0… adler=66e321bd position=0 input.position=0
+CLI|digest-hash-SHA-512|in=3 out=len=64 ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a8… adler=0c7f1f3b position=0 input.position=0
+CLI|digest-hash-SHA-512|in=1000 out=len=64 5096498d96f50f9a137c4db5b8b0cd38383ad55350fb5a98805fedc31fa1262f1f0cf4d6f12d7ecd… adler=15a22206 position=0 input.position=0
+CLI|digest-hash-SHA-512|in=200000 out=len=64 251276bec7ec8a9792e3c5c581f15a8c82453b37941a26617fe2fed4e757a11f8ecd7667fc391298… adler=5d2722a4 position=0 input.position=0
+CLI|digest-hash-SHA-512|end
+CLI|digest-names|new "sha-256" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "SHA256" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "Sha-1" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "SHA-384" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "SHA-224" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "md5" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new "" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|new null throws TypeError errorID=2007 message="Error #2007: Parameter algorithm must be non-null."
+CLI|digest-names|hash "SHA-384" throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument algorithm is invalid."
+CLI|digest-names|hash null data throws TypeError errorID=2007 message="Error #2007: Parameter bytes must be non-null."
+CLI|digest-names|end
+CLI|digest-incremental|empty e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+CLI|digest-incremental|abc ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+CLI|digest-incremental|again ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+CLI|digest-incremental|then d 88d4266fd4e6338d13b845fcf289579d209c897823b9217da3e161936f031589
+CLI|digest-incremental|reset e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+CLI|digest-incremental|abc after reset ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+CLI|digest-incremental|end
+CLI|digest-write-types|writeBoolean(true) -> bf8b4530d8d246dd74ac53a13471bba17941dff7
+CLI|digest-write-types|writeByte(300) -> 5c10b5b2cd673a0616d529aa5234b12ee7153808
+CLI|digest-write-types|writeByte(-1) -> 85e53271e14006f0265921d02d4d736cdc580b0b
+CLI|digest-write-types|writeShort(0x12345) -> ac5d69af98bf548c2b7e40499524b80ed68c9015
+CLI|digest-write-types|writeInt(-2) -> 99140538fb8da247c16a398678c38eca0f03b83d
+CLI|digest-write-types|writeUnsignedInt(0xFFFFFFFE) -> 99140538fb8da247c16a398678c38eca0f03b83d
+CLI|digest-write-types|writeFloat(1.5) -> 14ae1c46cfcbc99bd997d58532401ea9a205313c
+CLI|digest-write-types|writeDouble(-0.1) -> 8c8e0591e2c5ade740192f7182f1d61d1b0a7aea
+CLI|digest-write-types|writeUTF(été) -> 1d32999f5b111196c81cac06676232673d530744
+CLI|digest-write-types|writeUTFBytes(été) -> 64d0cbc5f02c3904ee4f439ca476480b67b5e3e1
+CLI|digest-write-types|writeMultiByte(été, iso-8859-1) -> a041a6ab282498445cef320aeac931f75cc75652
+CLI|digest-write-types|writeMultiByte(été, utf-8) -> 64d0cbc5f02c3904ee4f439ca476480b67b5e3e1
+CLI|digest-write-types|writeBytes(0..9, 2, 3) -> 6f74e8562462dc98c09e9934311f327788817395
+CLI|digest-write-types|writeBytes(0..9, 7) -> b470cf972a0d84fbaeeedb51a963a902269417e8
+CLI|digest-write-types|writeBytes(0..9, 10) -> da39a3ee5e6b4b0d3255bfef95601890afd80709
+CLI|digest-write-types|writeBytes(0..9, 11) throws RangeError errorID=2006 message="Error #2006: The supplied index is out of bounds."
+CLI|digest-write-types|writeBytes(0..9, 5, 6) throws RangeError errorID=2006 message="Error #2006: The supplied index is out of bounds."
+CLI|digest-write-types|writeBytes(null) throws TypeError errorID=2007 message="Error #2007: Parameter bytes must be non-null."
+CLI|digest-write-types|writeUTF(null) throws TypeError errorID=2007 message="Error #2007: Parameter value must be non-null."
+CLI|digest-write-types|writeUTFBytes(null) throws TypeError errorID=2007 message="Error #2007: Parameter value must be non-null."
+CLI|digest-write-types|end
+CLI|digest-endian|endian="bigEndian" objectEncoding=3
+CLI|digest-endian|little a136dedfa4153ba8e6d549ce6075b065e3dbe890 endian="littleEndian"
+CLI|digest-endian|objectEncoding=0 -> 0
+CLI|digest-endian|end
+CLI|digest-object|objectEncoding=3 writeObject(1) -> 5958b905c02f53a22cdfabb51cd2823d13650241
+CLI|digest-object|objectEncoding=3 writeObject(x) -> 7d8354c7a49711827b06c2be56f170a22a16d4cc
+CLI|digest-object|objectEncoding=3 writeObject(true) -> 9842926af7ca0a8cca12604f945414f07b01e13d
+CLI|digest-object|objectEncoding=3 writeObject(null) -> bf8b4530d8d246dd74ac53a13471bba17941dff7
+CLI|digest-object|objectEncoding=3 writeObject([1,2]) -> f4685b6743f34f350ce4302e771025e4ae5cf156
+CLI|digest-object|objectEncoding=0 writeObject(1) -> 551d504042d031966a72c96f7eab014f3db0d562
+CLI|digest-object|objectEncoding=0 writeObject(x) -> d044cc37cd0bcccff5efc1dde56820be60fc37ed
+CLI|digest-object|objectEncoding=0 writeObject(true) -> 9159cb8bcee7fcb95582f140960cdae72788d326
+CLI|digest-object|objectEncoding=0 writeObject(null) -> 8dc00598417d4eb788a77ac6ccef3cb484905d8b
+CLI|digest-object|objectEncoding=0 writeObject([1,2]) -> c0cd63f474c5819870aac7893cdc7923a063ba3b
+CLI|digest-object|end
+CLI|encryption-new|new Encryption() throws ArgumentError errorID=2012 message="Error #2012: Encryption$ class cannot be instantiated."
+CLI|encryption-new|end
+CLI|encryption-sizes|key16 data=0 -> len=0 
+CLI|encryption-sizes|key16 data=1 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-sizes|key16 data=15 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-sizes|key16 data=16 -> len=16 e85a215edd9eca1261b754cdfe642df9
+CLI|encryption-sizes|key16 data=17 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-sizes|key16 data=32 -> len=32 e85a215edd9eca1261b754cdfe642df914f326aebfcbb3f244b1988d1f51b286
+CLI|encryption-sizes|key16 data=33 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-sizes|key16 data=48 -> len=48 e85a215edd9eca1261b754cdfe642df914f326aebfcbb3f244b1988d1f51b2868d131a870663a20ba9976b4fb0f4eee3
+CLI|encryption-sizes|key24 data=16 -> len=16 86ac0e1d0a3069eeb5048c4e3397d34a
+CLI|encryption-sizes|key32 data=16 -> len=16 311b31c07f37b518647042c97d562b89
+CLI|encryption-sizes|key32 data=48 -> len=48 311b31c07f37b518647042c97d562b898405427d78687412177c9ab8f70641e6f70b896d2b2d3a56a5acf35280be5b2f
+CLI|encryption-sizes|key32 data=1024 -> len=1024 len=1024 311b31c07f37b518647042c97d562b898405427d78687412177c9ab8f70641e6f70b896d2b2d3a56a5acf35280be5b2fe6dba6dfe4c2121973dc9811f8f0c080… adler=075907ad
+CLI|encryption-sizes|end
+CLI|encryption-bad-arguments|key0 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key15 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key17 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key31 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key33 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|key64 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|iv0 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|iv8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|iv15 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|iv17 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|iv32 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|data 5 key 8 iv 8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|data 5 key 16 iv 8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|data null key 8 throws TypeError errorID=2007 message="Error #2007: Parameter data must be non-null."
+CLI|encryption-bad-arguments|data 16 key null iv null throws TypeError errorID=2007 message="Error #2007: Parameter key must be non-null."
+CLI|encryption-bad-arguments|data null throws TypeError errorID=2007 message="Error #2007: Parameter data must be non-null."
+CLI|encryption-bad-arguments|key null throws TypeError errorID=2007 message="Error #2007: Parameter key must be non-null."
+CLI|encryption-bad-arguments|iv null throws TypeError errorID=2007 message="Error #2007: Parameter iv must be non-null."
+CLI|encryption-bad-arguments|decrypt data null throws TypeError errorID=2007 message="Error #2007: Parameter data must be non-null."
+CLI|encryption-bad-arguments|decrypt key8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument key.length is invalid."
+CLI|encryption-bad-arguments|decrypt iv8 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument iv.length is invalid."
+CLI|encryption-bad-arguments|end
+CLI|encryption-positions|out=len=32 e85a215edd9eca1261b754cdfe642df914f326aebfcbb3f244b1988d1f51b286 out.position=0 data.position=7 key.position=3 iv.position=16
+CLI|encryption-positions|end
+CLI|encryption-decrypt|roundtrip data=0 -> len=0  position=0
+CLI|encryption-decrypt|roundtrip data=1 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-decrypt|roundtrip data=16 -> len=16 000102030405060708090a0b0c0d0e0f position=0
+CLI|encryption-decrypt|roundtrip data=48 -> len=48 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f position=0
+CLI|encryption-decrypt|wrong key -> len=32 4e83afa889bbba155058f07a5afaa07924ba4d15af9b3d9e5b90ec452be66c80
+CLI|encryption-decrypt|wrong iv -> len=32 03000d02070401060b08150a0f0c090e101112131415161718191a1b1c1d1e1f
+CLI|encryption-decrypt|empty -> len=0 
+CLI|encryption-decrypt|length 15 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-decrypt|length 17 throws ArgumentError errorID=1508 message="Error #1508: The value specified for argument data.length is invalid."
+CLI|encryption-decrypt|garbage 16 -> len=16 a8a0aa6f2385c3c2111ef212fe377c10
+CLI|encryption-decrypt|garbage 32 -> len=32 a8a0aa6f2385c3c2111ef212fe377c108661b499b07711469fc177f9e0a5f6bc
+CLI|encryption-decrypt|end
+CLI|encryption-random|getRandomBytes(0) -> length=0 position=0
+CLI|encryption-random|getRandomBytes(1) -> length=1 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(16) -> length=16 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(1000) -> length=1000 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(65536) -> length=65536 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(1048576) -> length=1048576 position=0 twiceSame=false
+CLI|encryption-random|getRandomBytes(-1) throws MemoryError errorID=1000 message="Error #1000: The system is out of memory."
+CLI|encryption-random|end
+CLI|zip-load|data.position=0
+CLI|zip-load|entries=4
+CLI|zip-load|  "deflated.txt" compress=true flags=0x81A40000 modified=2025-6-7 8:9:10 data=68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c617465 position=0
+CLI|zip-load|  "stored.bin" compress=false flags=0x81ED0000 modified=2024-1-2 3:4:6 data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627 position=40
+CLI|zip-load|  "folder/" compress=false flags=0x41ED0010 modified=2023-12-31 23:59:58 data= position=0
+CLI|zip-load|  "folder/café.txt" compress=true flags=0x01800000 modified=2022-2-3 4:5:6 data=c3a974c3a9 position=0
+CLI|zip-load|end
+CLI|zip-load-position|position 10 -> entries=4 position=10
+CLI|zip-load-position|junk before throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-load-position|junk before, position 4 throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-load-position|end
+CLI|zip-load-variants|entries=12
+CLI|zip-load-variants|  "unix600" compress=false flags=0x81800000 modified=2020-1-2 3:4:6 data=61 position=1
+CLI|zip-load-variants|  "link" compress=false flags=0xA1FF0000 modified=2020-1-2 3:4:6 data=746172676574 position=6
+CLI|zip-load-variants|  "dosfile" compress=false flags=0x81A40020 modified=2020-1-2 3:4:6 data=62 position=1
+CLI|zip-load-variants|  "dosreadonly" compress=false flags=0x81240021 modified=2020-1-2 3:4:6 data=63 position=1
+CLI|zip-load-variants|  "dosdir/" compress=false flags=0x41ED0010 modified=2020-1-2 3:4:6 data= position=0
+CLI|zip-load-variants|  "unixzero" compress=false flags=0x01800000 modified=2020-1-2 3:4:6 data=64 position=1
+CLI|zip-load-variants|  "doszero" compress=false flags=0x01800000 modified=2020-1-2 3:4:6 data=65 position=1
+CLI|zip-load-variants|  "exec" compress=false flags=0x81FF0000 modified=2020-1-2 3:4:6 data=66 position=1
+CLI|zip-load-variants|  "win\path.txt" compress=false flags=0x81A40020 modified=2020-1-2 3:4:6 data=67 position=1
+CLI|zip-load-variants|  "ntfs" compress=false flags=0x81A40020 modified=2020-1-2 3:4:6 data=68 position=1
+CLI|zip-load-variants|  "unixdirnoslash" compress=false flags=0x41ED0000 modified=2020-1-2 3:4:6 data= position=0
+CLI|zip-load-variants|  "oddsecond" compress=false flags=0x81A40000 modified=2020-1-2 3:4:6 data=69 position=1
+CLI|zip-load-variants|flags -> ok
+CLI|zip-load-variants|entries=1
+CLI|zip-load-variants|  "cp437-.txt" compress=false flags=0x81A40020 modified=2020-1-2 3:4:6 data=6a position=1
+CLI|zip-load-variants|cp437 -> ok
+CLI|zip-load-variants|entries=1
+CLI|zip-load-variants|  "streamed.txt" compress=true flags=0x81A40000 modified=2020-1-2 3:4:6 data=len=90 73747265616d65642073747265616d65642073747265616d65642073747265616d65642073747265… adler=35332293 position=0
+CLI|zip-load-variants|descriptor -> ok
+CLI|zip-load-variants|entries=11
+CLI|zip-load-variants|  "dos01" compress=false flags=0x81240001 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos02" compress=false flags=0x81A40002 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos04" compress=false flags=0x81A40004 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos30" compress=false flags=0x41ED0030 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos11" compress=false flags=0x416D0011 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos80" compress=false flags=0x81A40080 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos31" compress=false flags=0x416D0031 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dos08" compress=false flags=0x81A40008 modified=2020-1-2 3:4:6 data=6b position=1
+CLI|zip-load-variants|  "dosunix600" compress=false flags=0x81800020 modified=2020-1-2 3:4:6 data=6c position=1
+CLI|zip-load-variants|  "unixdosbits" compress=false flags=0x81240021 modified=2020-1-2 3:4:6 data=6d position=1
+CLI|zip-load-variants|  "unixlowonly" compress=false flags=0x01A40000 modified=2020-1-2 3:4:6 data=6e position=1
+CLI|zip-load-variants|attrs -> ok
+CLI|zip-load-variants|entries=1
+CLI|zip-load-variants|  "utf8-é.txt" compress=false flags=0x81A40020 modified=2020-1-2 3:4:6 data=6f position=1
+CLI|zip-load-variants|noflag -> ok
+CLI|zip-load-variants|end
+CLI|zip-find-remove|find stored.bin same as entries[1]=true twice same=true
+CLI|zip-find-remove|entries twice same vector=true same entry=true
+CLI|zip-find-remove|find "missing" -> null
+CLI|zip-find-remove|find "STORED.BIN" -> null
+CLI|zip-find-remove|find "folder" -> null
+CLI|zip-find-remove|find "folder/" -> "folder/"
+CLI|zip-find-remove|find "/stored.bin" -> null
+CLI|zip-find-remove|find "folder\café.txt" -> null
+CLI|zip-find-remove|find "folder/café.txt" -> "folder/café.txt"
+CLI|zip-find-remove|find "" -> null
+CLI|zip-find-remove|remove folder/ -> true
+CLI|zip-find-remove|remove folder/ again -> false
+CLI|zip-find-remove|remove STORED.BIN -> false
+CLI|zip-find-remove|after removes entries=3 old vector=3 names=["deflated.txt","stored.bin","folder/café.txt"]
+CLI|zip-find-remove|end
+CLI|zip-entries-vector|new entries=0 fixed=false
+CLI|zip-entries-vector|push -> entries=1
+CLI|zip-entries-vector|splice -> entries=3
+CLI|zip-entries-vector|rename through entries -> ["renamed.txt","folder/","folder/café.txt"]
+CLI|zip-entries-vector|end
+CLI|zip-entry-new|name="a.txt" compress=true flags=0x81A40000 data=
+CLI|zip-entry-new|modified null
+CLI|zip-entry-new|compress false: compress=false
+CLI|zip-entry-new|new "" -> name=
+CLI|zip-entry-new|new null -> name=null
+CLI|zip-entry-new|new "dir/" -> name=dir/
+CLI|zip-entry-new|new "a\b.txt" -> name=a\b.txt
+CLI|zip-entry-new|new "/abs.txt" -> name=/abs.txt
+CLI|zip-entry-new|new "../up.txt" -> name=../up.txt
+CLI|zip-entry-new|new "été.txt" -> name=été.txt
+CLI|zip-entry-new|constants FILE=0x80000000 DIRECTORY=0x40000000 LINK=0x20000000 OWNER_READ=0x01000000 OTHER_EXECUTE=0x00010000
+CLI|zip-entry-new|end
+CLI|zip-entry-set|data same=true data=68656c6c6f position=2 source position=2
+CLI|zip-entry-set|after writing to the source: 686558596f
+CLI|zip-entry-set|data = null -> 
+CLI|zip-entry-set|flags = 0 -> 0x00000000
+CLI|zip-entry-set|flags = DIRECTORY|0x1ED0000 -> 0x41ED0000
+CLI|zip-entry-set|flags = 0xFFFFFFFF -> 0xFFFFFFFF
+CLI|zip-entry-set|modified = 2020-01-02 03:04:05.678 -> 2020-1-2 3:4:5
+CLI|zip-entry-set|modified = 1970 -> 1970-1-1 0:0:0
+CLI|zip-entry-set|modified = 2150 -> 2150-1-1 0:0:0
+CLI|zip-entry-set|modified = null -> null
+CLI|zip-entry-set|modified same object=true
+CLI|zip-entry-set|name = null -> null
+CLI|zip-entry-set|end
+CLI|zip-entry-clone|clone=null
+CLI|zip-entry-clone|clone of a new entry=null
+CLI|zip-entry-clone|end
+CLI|zip-loaded-entry-data|twice same=true position=0
+CLI|zip-loaded-entry-data|after writing to it: 68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c61746521
+CLI|zip-loaded-entry-data|compress false: "deflated.txt" compress=false flags=0x81A40000 modified=2025-6-7 8:9:10 data=68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c61746521 position=32
+CLI|zip-loaded-entry-data|end
+CLI|zip-save-loaded|returned=480 length=480 position=480
+CLI|zip-save-loaded|local @0 version=20 flag=0 method=8 crc=9AE7A995 compressed=17 size=31 name=6465666c617465642e747874 extra= data=cb48cdc9c957c8c0205352d372124b5201
+CLI|zip-save-loaded|local @59 version=20 flag=0 method=0 crc=0DA62E3C compressed=40 size=40 name=73746f7265642e62696e extra= data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627
+CLI|zip-save-loaded|local @139 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 name=666f6c6465722f extra= data=
+CLI|zip-save-loaded|local @176 version=20 flag=0 method=8 crc=44D16CD4 compressed=7 size=5 name=666f6c6465722f636166c3a92e747874 extra= data=3bbcb2e4f04a00
+CLI|zip-save-loaded|central @229 made=0014 version=20 flag=0 method=8 crc=9AE7A995 compressed=17 size=31 disk=0 internal=0 external=0x81A40000 offset=0 name=6465666c617465642e747874 extra= comment=
+CLI|zip-save-loaded|central @287 made=0014 version=20 flag=0 method=0 crc=0DA62E3C compressed=40 size=40 disk=0 internal=0 external=0x81ED0000 offset=59 name=73746f7265642e62696e extra= comment=
+CLI|zip-save-loaded|central @343 made=0014 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 disk=0 internal=0 external=0x41ED0010 offset=139 name=666f6c6465722f extra= comment=
+CLI|zip-save-loaded|central @396 made=0014 version=20 flag=0 method=8 crc=44D16CD4 compressed=7 size=5 disk=0 internal=0 external=0x01800000 offset=176 name=666f6c6465722f636166c3a92e747874 extra= comment=
+CLI|zip-save-loaded|end @458 0000000004000400e5000000e50000000000
+CLI|zip-save-loaded|entries=4
+CLI|zip-save-loaded|  "deflated.txt" compress=true flags=0x81A40000 data=68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c617465 position=0
+CLI|zip-save-loaded|  "stored.bin" compress=false flags=0x81ED0000 data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627 position=40
+CLI|zip-save-loaded|  "folder/" compress=false flags=0x41ED0010 data= position=0
+CLI|zip-save-loaded|  "folder/café.txt" compress=true flags=0x01800000 data=c3a974c3a9 position=0
+CLI|zip-save-loaded|end
+CLI|zip-save-new|save -> returned=512 length=512 position=512
+CLI|zip-save-new|local @0 version=20 flag=0 method=8 crc=48F8FA2F compressed=11 size=120 name=6465666c617465642e747874 extra= data=cb48cdc9c957c8a03b0900
+CLI|zip-save-new|local @53 version=20 flag=0 method=0 crc=5643F90B compressed=6 size=6 name=73746f7265642e747874 extra= data=73746f726564
+CLI|zip-save-new|local @99 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 name=6469722f extra= data=
+CLI|zip-save-new|local @133 version=20 flag=0 method=8 crc=8CDC1683 compressed=3 size=1 name=c3a974c3a92e747874 extra= data=ab0000
+CLI|zip-save-new|local @175 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 name=6e6f646174612e747874 extra= data=
+CLI|zip-save-new|central @215 made=0014 version=20 flag=0 method=8 crc=48F8FA2F compressed=11 size=120 disk=0 internal=0 external=0x81A40000 offset=0 name=6465666c617465642e747874 extra= comment=
+CLI|zip-save-new|central @273 made=0014 version=20 flag=0 method=0 crc=5643F90B compressed=6 size=6 disk=0 internal=0 external=0x81A40000 offset=53 name=73746f7265642e747874 extra= comment=
+CLI|zip-save-new|central @329 made=0014 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 disk=0 internal=0 external=0x41ED0000 offset=99 name=6469722f extra= comment=
+CLI|zip-save-new|central @379 made=0014 version=20 flag=0 method=8 crc=8CDC1683 compressed=3 size=1 disk=0 internal=0 external=0x81A40000 offset=133 name=c3a974c3a92e747874 extra= comment=
+CLI|zip-save-new|central @434 made=0014 version=20 flag=0 method=0 crc=00000000 compressed=0 size=0 disk=0 internal=0 external=0x81A40000 offset=175 name=6e6f646174612e747874 extra= comment=
+CLI|zip-save-new|end @490 000000000500050013010000d70000000000
+CLI|zip-save-new|end
+CLI|zip-save-empty-deflated|local @0 version=20 flag=0 method=8 crc=00000000 compressed=0 size=0 name=6469722f extra= data=
+CLI|zip-save-empty-deflated|local @34 version=20 flag=0 method=8 crc=00000000 compressed=0 size=0 name=656d7074792e747874 extra= data=
+CLI|zip-save-empty-deflated|central @73 made=0014 version=20 flag=0 method=8 crc=00000000 compressed=0 size=0 disk=0 internal=0 external=0x81A40000 offset=0 name=6469722f extra= comment=
+CLI|zip-save-empty-deflated|central @123 made=0014 version=20 flag=0 method=8 crc=00000000 compressed=0 size=0 disk=0 internal=0 external=0x81A40000 offset=34 name=656d7074792e747874 extra= comment=
+CLI|zip-save-empty-deflated|end @178 000000000200020069000000490000000000
+CLI|zip-save-empty-deflated|end
+CLI|zip-save-no-date|written time=0000 date=0000 modified after=null
+CLI|zip-save-no-date|end
+CLI|zip-save-time|written 2020-1-2 2:4:6
+CLI|zip-save-time|written 2025-7-7 6:9:10
+CLI|zip-save-time|written 2019-12-31 23:30:0
+CLI|zip-save-time|read back 2020-1-2 2:4:6
+CLI|zip-save-time|read back 2025-7-7 6:9:10
+CLI|zip-save-time|read back 2019-12-31 23:30:0
+CLI|zip-save-time|end
+CLI|zip-save-into|into a ByteArray at 4 of 10 -> returned=111 length=115 position=115 head=30313233504b0304
+CLI|zip-save-into|local @0 version=20 flag=0 method=0 crc=352441C2 compressed=3 size=3 name=612e747874 extra= data=616263
+CLI|zip-save-into|central @38 made=0014 version=20 flag=0 method=0 crc=352441C2 compressed=3 size=3 disk=0 internal=0 external=0x81A40000 offset=0 name=612e747874 extra= comment=
+CLI|zip-save-into|end @89 000000000100010033000000260000000000
+CLI|zip-save-into|end
+CLI|zip-compression|text=1
+CLI|zip-compression|local @0 version=20 flag=0 method=8 crc=E8B7BE43 compressed=3 size=1 name=78 extra= data=4b0400
+CLI|zip-compression|central @34 made=0014 version=20 flag=0 method=8 crc=E8B7BE43 compressed=3 size=1 disk=0 internal=0 external=0x81A40000 offset=0 name=78 extra= comment=
+CLI|zip-compression|end @81 00000000010001002f000000220000000000
+CLI|zip-compression|text=800
+CLI|zip-compression|local @0 version=20 flag=0 method=8 crc=F0FAD810 compressed=18 size=800 name=78 extra= data=4b4c4a4e494d4bcf481ca547e9511a830600
+CLI|zip-compression|central @49 made=0014 version=20 flag=0 method=8 crc=F0FAD810 compressed=18 size=800 disk=0 internal=0 external=0x81A40000 offset=0 name=78 extra= comment=
+CLI|zip-compression|end @96 00000000010001002f000000310000000000
+CLI|zip-compression|text=3000
+CLI|zip-compression|local @0 version=20 flag=0 method=8 crc=B8FFB5B0 compressed=1857 size=3000 name=78 extra= data=len=1857 15965912c4200844cf8a5b50dc15b7d30ff33755991884eed7a8e9e7e331be40109c72eaa6a3c6a331d63bc70cc767b4db0f29cb157c89b370b65f3cdcafd62d… adler=3373c240
+CLI|zip-compression|central @1888 made=0014 version=20 flag=0 method=8 crc=B8FFB5B0 compressed=1857 size=3000 disk=0 internal=0 external=0x81A40000 offset=0 name=78 extra= comment=
+CLI|zip-compression|end @1935 00000000010001002f000000600700000000
+CLI|zip-compression|end
+CLI|zip-files-setup|ok
+CLI|zip-files-setup|end
+CLI|zip-create-from-folder|recurse=true compress=true includeFolderEntries=false -> "a.txt" compress=true type=0x80000000 data=17 modifiedMatches=yes, "sub/b.bin" compress=true type=0x80000000 data=3 modifiedMatches=yes, "sub/deeper/c.txt" compress=true type=0x80000000 data=0 modifiedMatches=yes, "été.txt" compress=true type=0x80000000 data=2 modifiedMatches=yes
+CLI|zip-create-from-folder|recurse=false compress=true includeFolderEntries=false -> "a.txt" compress=true type=0x80000000 data=17 modifiedMatches=yes, "été.txt" compress=true type=0x80000000 data=2 modifiedMatches=yes
+CLI|zip-create-from-folder|recurse=true compress=false includeFolderEntries=false -> "a.txt" compress=false type=0x80000000 data=17 modifiedMatches=yes, "sub/b.bin" compress=false type=0x80000000 data=3 modifiedMatches=yes, "sub/deeper/c.txt" compress=false type=0x80000000 data=0 modifiedMatches=yes, "été.txt" compress=false type=0x80000000 data=2 modifiedMatches=yes
+CLI|zip-create-from-folder|recurse=true compress=true includeFolderEntries=true -> "a.txt" compress=true type=0x80000000 data=17 modifiedMatches=yes, "emptydir/" compress=true type=0x40000000 data=0 modifiedMatches=yes, "sub/" compress=true type=0x40000000 data=0 modifiedMatches=yes, "sub/b.bin" compress=true type=0x80000000 data=3 modifiedMatches=yes, "sub/deeper/" compress=true type=0x40000000 data=0 modifiedMatches=yes, "sub/deeper/c.txt" compress=true type=0x80000000 data=0 modifiedMatches=yes, "été.txt" compress=true type=0x80000000 data=2 modifiedMatches=yes
+CLI|zip-create-from-folder|recurse=false compress=true includeFolderEntries=true -> "a.txt" compress=true type=0x80000000 data=17 modifiedMatches=yes, "emptydir/" compress=true type=0x40000000 data=0 modifiedMatches=yes, "sub/" compress=true type=0x40000000 data=0 modifiedMatches=yes, "été.txt" compress=true type=0x80000000 data=2 modifiedMatches=yes
+CLI|zip-create-from-folder|a file throws IOError errorID=3007 message="Error #3007: Not a directory."
+CLI|zip-create-from-folder|missing throws IOError errorID=3003 message="Error #3003: File or directory does not exist."
+CLI|zip-create-from-folder|end
+CLI|zip-entry-from-file|a.txt -> "a.txt" compress=true flags=0x80000000+perm data=68656c6c6f2068656c6c6f2068656c6c6f position=17 modifiedMatches=yes
+CLI|zip-entry-from-file|sub/b.bin -> "b.bin" compress=true flags=0x80000000+perm data=626262 position=3 modifiedMatches=yes
+CLI|zip-entry-from-file|sub -> "sub" compress=true flags=0x80000000+perm data= position=0 modifiedMatches=yes
+CLI|zip-entry-from-file|missing throws IOError errorID=3003 message="Error #3003: File or directory does not exist."
+CLI|zip-entry-from-file|été.txt -> "été.txt" compress=true flags=0x80000000+perm data=c3a9 position=2 modifiedMatches=yes
+CLI|zip-entry-from-file|compress false -> compress=false
+CLI|zip-entry-from-file|end
+CLI|zip-save-load-file|save -> returned=480 size=480
+CLI|zip-save-load-file|entries=4
+CLI|zip-save-load-file|  "deflated.txt" compress=true flags=0x81A40000 data=68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c617465 position=0
+CLI|zip-save-load-file|  "stored.bin" compress=false flags=0x81ED0000 data=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627 position=40
+CLI|zip-save-load-file|  "folder/" compress=false flags=0x41ED0010 data= position=0
+CLI|zip-save-load-file|  "folder/café.txt" compress=true flags=0x01800000 data=c3a974c3a9 position=0
+CLI|zip-save-load-file|load -> ok
+CLI|zip-save-load-file|save into a missing folder -> returned=480
+CLI|zip-save-load-file|save to a folder throws IOError errorID=3006 message="Error #3006: Not a file."
+CLI|zip-save-load-file|load missing throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-save-load-file|load a folder throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-save-load-file|end
+CLI|zip-extract|into a missing folder throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-extract|into a folder -> returned=3 [deflated.txt(31) folder/ stored.bin(40)]
+CLI|zip-extract|modified -> "deflated.txt" yes, "stored.bin" yes, "folder/" no
+CLI|zip-extract|again, over the files -> returned=3 [deflated.txt(31) folder/ other.txt(5) stored.bin(40)]
+CLI|zip-extract|onto a file throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-extract|each kind of entry -> returned=11 [dosdir/ dosfile(1) dosreadonly(1) doszero(1) exec(1) link(6) ntfs(1) oddsecond(1) unix600(1) unixdirnoslash/ unixzero(1)]
+CLI|zip-extract|end
+CLI|zip-extract-unsafe-names|names that leave the folder -> returned=0 [inner/ inner/a/ inner/ok/] escaped2 outside=false
+CLI|zip-extract-unsafe-names|end
+CLI|zip-extract-non-ascii|été.txt -> returned=0 []
+CLI|zip-extract-non-ascii|end
+CLI|zip-add-files-async|addFilesAsync throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-add-files-async|event complete Event progress events=none
+CLI|zip-add-files-async|entries ["existing.txt","a.txt","emptydir/","sub/","été.txt","sub/b.bin","sub/deeper/","sub/deeper/c.txt"]
+CLI|zip-add-files-async|end
+CLI|zip-add-files-async-flat|addFilesAsync throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-add-files-async-flat|event complete Event progress events=none
+CLI|zip-add-files-async-flat|entries ["a.txt","été.txt"]
+CLI|zip-add-files-async-flat|end
+CLI|zip-add-files-async-missing|addFilesAsync throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-add-files-async-missing|timeout
+CLI|zip-add-files-async-missing|end
+CLI|zip-extract-files-async|extractFilesAsync -> []
+CLI|zip-extract-files-async|event complete Event progress events=none
+CLI|zip-extract-files-async|[deflated.txt(31) folder/ stored.bin(40)]
+CLI|zip-extract-files-async|end
+CLI|zip-extract-files-async-missing|extractFilesAsync throws IllegalOperationError errorID=2014 message="Error #2014: Feature is not available at this time."
+CLI|zip-extract-files-async-missing|timeout
+CLI|zip-extract-files-async-missing|end
+CLI|zip-load-null|null throws TypeError errorID=2007 message="Error #2007: Parameter bytes must be non-null."
+CLI|zip-load-null|end
+CLI|zip-load-empty|skipped: crashes AIR (an empty ByteArray)
+CLI|zip-load-garbage|garbage throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-load-garbage|end
+CLI|zip-load-truncated|truncated throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-load-truncated|end
+CLI|zip-load-cut|cut after the files throws IOError errorID=3000 message="Error #3000: Illegal path name."
+CLI|zip-load-cut|end
+CLI|zip-load-bad-crc|bad crc -> entries=4 ["deflated.txt","stored.bin","folder/","folder/café.txt"] data0=68656c6c6f2068656c6c6f2068656c6c6f2068656c6c6f206465666c617465
+CLI|zip-load-bad-crc|end
+CLI|zip-load-bzip|bzip2 -> entries=2 ["plain.txt","bzip.txt"] data1=len=49 425a68393141592653591741886b0000099180400010204010200020a543d419a0f2713264c9f177… adler=5cc40fa7
+CLI|zip-load-bzip|end
+CLI|zip-load-empty-deflated|skipped: crashes AIR (an entry saved deflated without data: AIR writes no deflate data for it)
+CLI|zip-save-empty|skipped: crashes AIR (saving an archive without entries)
+CLI|zip-files-null-folder|skipped: crashes AIR (createFromFolder(null))
+CLI|zip-files-null-entry|skipped: crashes AIR (ZipEntry.createFromFile(null))
+CLI|zip-files-load-null|load(null) throws TypeError errorID=2007 message="Error #2007: Parameter file must be non-null."
+CLI|zip-files-load-null|end
+CLI|zip-files-save-null|save(null) throws TypeError errorID=2007 message="Error #2007: Parameter file must be non-null."
+CLI|zip-files-save-null|end
+CLI|zip-files-extract-null|extractFiles(null) throws TypeError errorID=2007 message="Error #2007: Parameter folder must be non-null."
+CLI|zip-files-extract-null|end
+CLI|zip-files-save-empty|skipped: crashes AIR (saving an archive without entries)
+CLI|zip-find-null|skipped: crashes AIR (findEntry(null))
+CLI|zip-remove-null|skipped: crashes AIR (removeEntry(null))
+CLI|zip-save-null|into null throws TypeError errorID=2007 message="Error #2007: Parameter bytes must be non-null."
+CLI|zip-save-null|end
+CLI|RUN|done

@@ -22,3 +22,25 @@ send-types sendMessage with a reserved opcode: AIR sends the frame, Lime cannot,
 client-pong sendMessage(fmtPONG): AIR sends a pong nobody asked for; with a Lime whose WebSocket has no pong() (8.4.0), air-compat drops it
 tls-reject the certificateError's text is Lime's ("X509 - Certificate verification failed..."), not AIR's ("Certificate for socket server is self-signed"): Lime does not say why a certificate failed
 tls-accept the certificateError's text, as for tls-reject
+#
+# Digest, Encryption, ZipArchive and ZipEntry (apis/)
+#
+# AIR's faults
+zip-entry-clone AIR's ZipEntry.clone() returns null; air-compat returns a copy of the entry and its data
+zip-save-time AIR writes a modification time in UTC and reads it back as local time, so a saved archive comes back shifted by the UTC offset; air-compat writes local time, as zip tools do
+zip-save-empty-deflated AIR writes a deflated entry without data (a folder or an empty file with compress) with no deflate data at all, which zip readers and AIR itself fail on; air-compat writes its final block (03 00)
+zip-load-empty-deflated AIR crashes loading an archive with a deflated entry without data, which it writes itself; air-compat reads the entry as empty
+zip-extract-non-ascii On Windows, AIR extracts no file whose name is not ASCII (it returns 0, or writes the name mangled); air-compat extracts it
+zip-add-files-async AIR throws IllegalOperationError #2014 from addFilesAsync, then adds the files and dispatches complete all the same; air-compat does not throw
+zip-add-files-async-flat as zip-add-files-async
+# What crashes AIR (access violation), which air-compat answers as AIR answers the nearest case
+zip-load-empty AIR crashes on an empty ByteArray; air-compat throws IOError #3000, as for any data that is not a zip archive
+zip-save-empty AIR crashes saving an archive without entries; air-compat writes an empty archive (22 bytes)
+zip-files-save-empty as zip-save-empty, to a file
+zip-files-null-folder AIR crashes on createFromFolder(null); air-compat throws TypeError #2007, as load(null) does
+zip-files-null-entry AIR crashes on ZipEntry.createFromFile(null); air-compat throws TypeError #2007
+zip-find-null AIR crashes on findEntry(null); air-compat returns null
+zip-remove-null AIR crashes on removeEntry(null); air-compat returns false
+# What OpenFL's ByteArray, which Digest writes to, does otherwise
+digest-write-types OpenFL's ByteArray writes UTF-8 whatever writeMultiByte's charset: "iso-8859-1" differs
+digest-object OpenFL's AMF0 writes an array as a strict array (0x0A), where AIR writes an ECMA array (0x08)

@@ -10,3 +10,20 @@ reject-no-upgrade a browser does not say why a connection failed: the ioError na
 reject-bad-accept a browser does not say why a connection failed: the ioError names the host
 tls-reject a browser refuses a certificate it does not trust, with no certificateError to accept it: an ioError only
 tls-accept a browser refuses a certificate it does not trust, with no certificateError to accept it: an ioError only
+# The apis: a browser has no file system, so the scenarios on files are skipped
+zip-files-setup no file system in a browser
+zip-create-from-folder no file system in a browser
+zip-entry-from-file no file system in a browser
+zip-save-load-file no file system in a browser
+zip-extract no file system in a browser
+zip-extract-unsafe-names no file system in a browser
+zip-extract-non-ascii no file system in a browser
+zip-add-files-async no file system in a browser
+zip-add-files-async-flat no file system in a browser
+zip-add-files-async-missing no file system in a browser
+zip-extract-files-async no file system in a browser
+zip-extract-files-async-missing no file system in a browser
+zip-files-load-null no file system in a browser
+zip-files-save-null no file system in a browser
+zip-files-extract-null no file system in a browser
+zip-files-save-empty no file system in a browser

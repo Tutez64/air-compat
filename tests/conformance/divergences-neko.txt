@@ -1,0 +1,3 @@
+# On Neko, in addition to divergences.txt.
+zip-entry-set Neko's Date stops at 2038: a date in 2150 reads back as 2013
+zip-extract Haxe's standard library cannot set a file's modification time, which only the C++ target does: extracted files keep the time they were written

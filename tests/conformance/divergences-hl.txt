@@ -1,0 +1,3 @@
+# On HashLink, in addition to divergences.txt.
+zip-extract Haxe's standard library cannot set a file's modification time, which only the C++ target does: extracted files keep the time they were written
+zip-entry-set HashLink's Date holds 32-bit unsigned seconds from 1970 UTC: midnight on 1 January 1970 in a zone east of UTC and a date in 2150 read back wrapped
