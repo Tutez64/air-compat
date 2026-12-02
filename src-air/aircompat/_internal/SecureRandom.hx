@@ -4,10 +4,10 @@ import haxe.io.Bytes;
 
 /**
 	Bytes from the system's cryptographically secure generator: crypto.getRandomValues in a
-	browser, /dev/urandom on Linux and macOS, BCryptGenRandom on Windows (C++ only).
+	browser, BCryptGenRandom on Windows (C++ only), /dev/urandom elsewhere.
 **/
-#if (cpp && windows)
-@:cppFileCode('#include <windows.h>\n#include <bcrypt.h>\n#pragma comment(lib, "bcrypt.lib")')
+#if cpp
+@:cppFileCode('#ifdef HX_WINDOWS\n#include <windows.h>\n#include <bcrypt.h>\n#pragma comment(lib, "bcrypt.lib")\n#endif')
 #end
 @:noCompletion class SecureRandom
 {
@@ -26,11 +26,14 @@ import haxe.io.Bytes;
 			crypto.getRandomValues(view.subarray(offset, offset + length));
 			offset += length;
 		}
-		#elseif (cpp && windows)
-		var data = out.getData();
-		var status:Int = untyped __cpp__("(int)BCryptGenRandom(NULL, (PUCHAR)&{0}[0], (ULONG){1}, BCRYPT_USE_SYSTEM_PREFERRED_RNG)", data, size);
-		if (status != 0) throw new openfl.errors.IllegalOperationError("air-compat: BCryptGenRandom failed (" + status + ")");
 		#elseif sys
+		#if cpp
+		// Windows has no /dev/urandom: the C++ target asks the system (whether the target is Windows is
+		// the C++ compiler's to say, a Haxe define is only there in Lime's builds)
+		var status = __windows(out, size);
+		if (status == 0) return out;
+		if (status != -1) throw new openfl.errors.IllegalOperationError("air-compat: BCryptGenRandom failed (" + status + ")");
+		#end
 		if (!sys.FileSystem.exists("/dev/urandom"))
 		{
 			throw new openfl.errors.IllegalOperationError("air-compat: no secure random source on this target (needs /dev/urandom, or C++ on Windows)");
@@ -43,4 +46,19 @@ import haxe.io.Bytes;
 		#end
 		return out;
 	}
+
+	#if cpp
+	/** BCryptGenRandom's status on Windows, -1 elsewhere. */
+	@:functionCode('
+		#ifdef HX_WINDOWS
+		return (int)BCryptGenRandom(NULL, (PUCHAR)out->b->getBase(), (ULONG)size, BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+		#else
+		return -1;
+		#endif
+	')
+	static function __windows(out:Bytes, size:Int):Int
+	{
+		return -1;
+	}
+	#end
 }

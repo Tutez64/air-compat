@@ -88,7 +88,8 @@ fails, the library does what the format has it instead, as `divergences.txt` lis
 `Digest` writes through OpenFL's `ByteArray`, which writes UTF-8 whatever `writeMultiByte`'s
 character set, and AMF0 arrays as strict arrays. `Encryption.getRandomBytes` takes the system's
 secure generator: `crypto.getRandomValues` in a browser, `/dev/urandom` on Linux and macOS, and
-`BCryptGenRandom` on Windows with the C++ target only (Neko and HashLink on Windows throw). Only the
+`BCryptGenRandom` on Windows with the C++ target only (Neko and HashLink on Windows throw), as tried on
+Windows 10. Only the
 C++ target sets the modification times of extracted files: Haxe's standard library cannot.
 
 ## Tests
