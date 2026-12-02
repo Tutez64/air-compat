@@ -66,8 +66,6 @@ throws from the runtime, `close()` before `connect()` crashes it), protocol erro
 close the connection as RFC 6455 has it, and a pong nobody asked for needs a Lime whose WebSocket
 has `pong()`, which Lime 8.4.0 does not.
 
-Not available: `startServer`, which serves WebSocket over a socket a `ServerSocket` accepted.
-
 `Digest`, `Encryption`, `ZipArchive` and `ZipEntry` behave as AIR 51.4's do, as `tests/conformance`
 checks the same way: the same digests, ciphertexts and errors (`ArgumentError` #1508 for an
 algorithm AIR does not know, or a key, a vector or data of a length AES-CBC without padding cannot
@@ -88,9 +86,31 @@ fails, the library does what the format has it instead, as `divergences.txt` lis
 `Digest` writes through OpenFL's `ByteArray`, which writes UTF-8 whatever `writeMultiByte`'s
 character set, and AMF0 arrays as strict arrays. `Encryption.getRandomBytes` takes the system's
 secure generator: `crypto.getRandomValues` in a browser, `/dev/urandom` on Linux and macOS, and
-`BCryptGenRandom` on Windows with the C++ target only (Neko and HashLink on Windows throw), as tried on
-Windows 10. Only the
-C++ target sets the modification times of extracted files: Haxe's standard library cannot.
+`BCryptGenRandom` on Windows with the C++ target only (Neko and HashLink on Windows throw), as tried
+on Windows 10. Only the C++ target sets the modification times of extracted files: Haxe's standard
+library cannot.
+
+AIR's behaviour is recorded on Windows. Elsewhere, a folder's files are taken in the order Windows
+lists them, and their Unix permissions come from the file system.
+
+## What is not there
+
+- `air.net.WebSocket.startServer`, which serves WebSocket over a socket a `ServerSocket` accepted:
+  Lime's WebSocket is a client.
+- `ZipArchive.addFilesAsync` and `extractFilesAsync` do their work on the main thread, at the next
+  frame: a large folder blocks until it is done. No `progress` event is dispatched (AIR dispatched
+  none for the small archives recorded). `followLinks` is ignored. Zip64 archives (over 4 GB or
+  65,535 entries) and encrypted entries are not read.
+- `TimeZone` (AIR 50): neither Haxe nor Lime has a time zone database, so each target would need
+  its own source (the system's zoneinfo files, Windows' zones under other names, `Intl` in a
+  browser), with names translated by the system. `Date.localTimeZone`, which in AIR changes how every
+  `Date` reads, cannot be added to Haxe's `Date`.
+- `air.system.License` (AIR 51), which reads the AIR developer's license from Harman: outside AIR
+  there is none, and made-up values could mislead code that checks it.
+- What AIR added to classes OpenFL already has (`ByteArray.toBase64`, `Socket.tcpNoDelay`,
+  `Point.addToOutput` and the other `...ToOutput` functions, `Array.includes`,
+  `BitmapData.decode`, `Font.registerFontFromByteArray`...): those belong in OpenFL, not in a
+  package of their own.
 
 ## Tests
 
