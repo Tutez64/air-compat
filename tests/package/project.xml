@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+	<meta title="AirCompatPackage" package="org.aircompat.package" version="1.0.0" company="air-compat" />
+	<app main="Main" file="AirCompatPackage" path="bin" />
+	<window width="200" height="100" hidden="true" />
+
+	<source path="src" />
+
+	<haxelib name="openfl" />
+	<!-- The library as haxelib has it installed, its include.xml included: what a project gets -->
+	<haxelib name="air-compat" />
+</project>

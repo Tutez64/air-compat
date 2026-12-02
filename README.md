@@ -48,7 +48,9 @@ data.position = 0;
 var text = data.readUTFBytes(data.length);
 ```
 
-Requires Lime 8.4 or later (`lime.net.WebSocket`) and Haxe 4.
+Requires Haxe 4, and Lime 8.3 with OpenFL 9.5 or later. `air.net.WebSocket` is over
+`lime.net.WebSocket`, which comes with Lime 8.4: until that is released, it needs Lime's `develop`
+branch.
 
 ## How close to AIR
 
@@ -114,7 +116,15 @@ lists them, and their Unix permissions come from the file system.
 
 ## Tests
 
-See [tests/conformance](tests/conformance/README.md).
+See [tests/conformance](tests/conformance/README.md). Each push runs them (`.github/workflows/test.yml`):
+the other classes on Neko, HashLink, C++ and HTML5 with the Lime and OpenFL lib.haxe.org has, the
+WebSocket on Neko and HTML5 with Lime's `develop`, and a project built from the haxelib package.
+
+## Releasing
+
+Set `version` and `releasenote` in `haxelib.json`, then push a tag `vX.Y.Z` of that version:
+`.github/workflows/release.yml` runs the tests, submits the package to lib.haxe.org with the
+`HAXELIB_PASSWORD` secret, and attaches it to a GitHub release.
 
 ## License
 

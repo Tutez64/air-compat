@@ -6,7 +6,7 @@
 	"description": "The APIs AIR added after 31, for OpenFL's other targets: WebSocket, Digest, Encryption, ZipArchive",
 	"version": "0.1.0",
 	"releasenote": "First release: air.net.WebSocket (client), air.security.Digest and Encryption, air.utils.ZipArchive and ZipEntry, checked against AIR 51.4",
-	"contributors": ["Tutez64"],
+	"contributors": ["Tutez"],
 	"classPath": "src",
 	"dependencies": {
 		"openfl": "",

@@ -1,0 +1,188 @@
+name: Test
+
+# Runs the conformance clients on Lime's targets and compares what they log with AIR's recordings
+# (tests/conformance), then makes the haxelib package and builds a project from it.
+# A push to a branch under ci/ runs it too, to try a change to the workflows.
+
+on:
+  push:
+    branches:
+      - master
+      - "ci/**"
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+env:
+  HAXE_VERSION: 4.3.7
+  # What lib.haxe.org has, which a project that installs air-compat gets
+  LIME_VERSION: 8.3.2
+  OPENFL_VERSION: 9.5.2
+  HXCPP_VERSION: 4.3.2
+  # lime.net.WebSocket, which air.net.WebSocket is over, is in no released Lime yet: the websocket
+  # job takes Lime at this commit of openfl/lime develop, with the libhxcpp its own CI builds with
+  LIME_REF: 17d61568ae201eef843a04762076612338bb84ca
+  LIBHXCPP_VERSION: 6.0.4
+
+jobs:
+  # Digest, Encryption, ZipArchive and ZipEntry, with the released Lime and OpenFL
+  apis:
+    name: apis (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [neko, hl, cpp, html5]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - uses: krdlab/setup-haxe@d93667502be3b4f31a94a3308a74388f2e178a8d # v2.1.0
+        with:
+          haxe-version: ${{ env.HAXE_VERSION }}
+
+      - name: Install Lime and OpenFL
+        run: |
+          haxelib --quiet --always install lime "$LIME_VERSION"
+          haxelib --quiet --always install openfl "$OPENFL_VERSION"
+
+      - name: Install hxcpp
+        if: matrix.target == 'cpp'
+        run: |
+          haxelib --quiet --always install hxcpp "$HXCPP_VERSION"
+          echo "HXCPP_COMPILE_CACHE=$GITHUB_WORKSPACE/.hxcpp-cache" >> "$GITHUB_ENV"
+
+      # hxcpp finds an object again by what it was compiled from: a run compiles what changed
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        if: matrix.target == 'cpp'
+        with:
+          path: .hxcpp-cache
+          key: hxcpp-${{ env.HXCPP_VERSION }}-lime-${{ env.LIME_VERSION }}-openfl-${{ env.OPENFL_VERSION }}-${{ hashFiles('src/**', 'src-air/**', 'tests/conformance/apis/**') }}
+          restore-keys: |
+            hxcpp-${{ env.HXCPP_VERSION }}-lime-${{ env.LIME_VERSION }}-openfl-${{ env.OPENFL_VERSION }}-
+
+      - name: Install what Lime's HashLink libraries load
+        if: matrix.target == 'hl'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpng16-16t64 libturbojpeg libvorbisfile3 libuv1t64
+
+      - name: Run the scenarios and compare with AIR
+        # A Lime application opens a window, hidden: it needs a display
+        run: xvfb-run -a python3 tests/conformance/run.py apis ${{ matrix.target }}
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: logs-apis-${{ matrix.target }}
+          path: tests/conformance/run/
+          if-no-files-found: ignore
+
+  # air.net.WebSocket, with Lime's develop
+  websocket:
+    name: websocket (Lime develop)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - uses: krdlab/setup-haxe@d93667502be3b4f31a94a3308a74388f2e178a8d # v2.1.0
+        with:
+          haxe-version: ${{ env.HAXE_VERSION }}
+
+      - name: Fetch Lime
+        run: |
+          git init -q .lime
+          git -C .lime remote add origin https://github.com/openfl/lime
+          git -C .lime fetch -q --depth 1 origin "$LIME_REF"
+          git -C .lime checkout -q FETCH_HEAD
+
+      # lime.ndll and the command-line tools, which take some 15 minutes to build
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        id: lime-cache
+        with:
+          path: |
+            .lime/ndll
+            .lime/tools/tools.n
+          key: lime-${{ runner.os }}-${{ env.LIME_REF }}-libhxcpp-${{ env.LIBHXCPP_VERSION }}
+
+      - name: Install the libraries Lime builds with
+        run: |
+          # Lime's own dependencies, at the versions its haxelib.json names
+          python3 - <<'PY'
+          import json, subprocess
+          for name, version in json.load(open(".lime/haxelib.json"))["dependencies"].items():
+              subprocess.run(["haxelib", "--quiet", "--always", "install", name, version], check=True)
+          PY
+          haxelib --quiet --always install crossbyte 1.0.1
+          haxelib --quiet --always install format 3.8.0
+          haxelib --quiet --always install hxp 1.3.1
+          haxelib --quiet --always install libhxcpp "$LIBHXCPP_VERSION"
+          haxelib run libhxcpp setup
+          haxelib --quiet --always install openfl "$OPENFL_VERSION"
+          haxelib dev lime "$PWD/.lime"
+
+      - name: Install what Lime's native library builds against
+        if: steps.lime-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libx11-dev libxext-dev libxi-dev libxrandr-dev libxinerama-dev libxcursor-dev libpulse-dev
+
+      - name: Build Lime's tools and native library
+        if: steps.lime-cache.outputs.cache-hit != 'true'
+        run: |
+          git -C .lime submodule update -q --init --recursive --depth 1
+          haxelib run lime rebuild tools -nocolor -nocffi
+          haxelib run lime rebuild linux -64 -release -nocolor -nocffi
+
+      - name: Run the scenarios on Neko and compare with AIR
+        run: xvfb-run -a python3 tests/conformance/run.py client neko
+
+      - name: Run the scenarios in Chrome and compare with AIR
+        run: python3 tests/conformance/run.py client html5
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: logs-websocket
+          path: tests/conformance/run/
+          if-no-files-found: ignore
+
+  # The package lib.haxe.org gets, and a project that takes the library from it
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - uses: krdlab/setup-haxe@d93667502be3b4f31a94a3308a74388f2e178a8d # v2.1.0
+        with:
+          haxe-version: ${{ env.HAXE_VERSION }}
+
+      - name: Install Lime and OpenFL
+        run: |
+          haxelib --quiet --always install lime "$LIME_VERSION"
+          haxelib --quiet --always install openfl "$OPENFL_VERSION"
+
+      - name: Package
+        run: zip -r air-compat.zip haxelib.json README.md LICENSE include.xml src src-air
+
+      - name: Install the package
+        run: haxelib --always install air-compat.zip
+
+      - name: Build a project from it and run it
+        working-directory: tests/package
+        run: |
+          set -euo pipefail
+          haxelib run lime build neko
+          output="$(xvfb-run -a bin/neko/bin/AirCompatPackage)"
+          echo "$output"
+          # The SHA-256 of "abc", read back from a zip, and a block decrypted
+          echo "$output" | grep -q "^package ok: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad sixteen bytes\.\.\. "
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: air-compat
+          path: air-compat.zip

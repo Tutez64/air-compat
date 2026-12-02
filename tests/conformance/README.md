@@ -16,18 +16,14 @@ The client runs in AIR (under `adl`) and on Lime's targets with this library. Th
 in `reference/`, so a run anywhere is compared with AIR without AIR at hand:
 
 ```sh
-python3 server/server.py --transcript run.server.log &
-cd client && haxelib run lime build neko
-bin/neko/bin/AirCompatConformance 127.0.0.1 > ../run.client.log
-cd .. && python3 compare.py reference/air-51.4.1 run
+python3 run.py client neko
 ```
 
-On HashLink, Lime's launcher takes the file to run first: `bin/hl/bin/AirCompatConformance hlboot.dat 127.0.0.1`.
-In a browser, the page takes the host as a query (`index.html?host=127.0.0.1`) and the client logs to
-the console.
-
-`compare.py` checks each scenario, client and server lines apart. The scenarios where the library
-differs from AIR on purpose are in `divergences.txt`, with why: they are reported, not failed.
+`run.py <client|apis> <neko|hl|cpp|html5>` builds the client for the target, starts the server for
+`client`, runs it (HTML5 in a headless Chrome or Chromium, whose console it reads), and has
+`compare.py` check each scenario, client and server lines apart, against `reference/`. The logs stay
+in `run/`. The scenarios where the library differs from AIR on purpose are in `divergences.txt`, with
+why, and in `divergences-<target>.txt` those of one target: they are reported, not failed.
 
 ## Recording AIR
 
@@ -54,14 +50,11 @@ and, where there is a file system, in a temporary folder. It logs each result, e
 zip it writes record by record and field by field, so a difference shows where it is.
 
 ```sh
-cd apis && haxelib run lime build neko
-bin/neko/bin/AirCompatApis > ../run.client.log
-cd .. && python3 compare.py reference/air-51.4.1.apis run neko
+python3 run.py apis neko
 ```
 
-The target's name, last, adds `divergences-<target>.txt`: Neko's and HashLink's `Date` hold fewer
-years than AIR's, only C++ sets an extracted file's modification time, and a browser has no file
-system. For AIR, the steps above apply with `apis/`: `apis/air-descriptor.xml`, no server, no
+The targets' own divergences: Neko's and HashLink's `Date` hold fewer years than AIR's, only C++ sets
+an extracted file's modification time, and a browser has no file system. For AIR, the steps above apply with `apis/`: `apis/air-descriptor.xml`, no server, no
 `host.txt`. `adl`'s output is UTF-8: copy the file `run-adl.ps1` writes rather than what it prints
 over ssh, which the console turns into its code page.
 

@@ -5,3 +5,5 @@ tests/conformance/server/selfsigned.*
 __pycache__/
 .haxelib/
 .idea/
+tests/conformance/run/
+*.zip
