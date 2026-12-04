@@ -3,7 +3,7 @@
 	"url": "https://github.com/Tutez64/air-compat",
 	"license": "MIT",
 	"tags": ["openfl", "lime", "air", "websocket", "zip", "crypto", "cross"],
-	"description": "The APIs AIR added after 31, for OpenFL's other targets: WebSocket, Digest, Encryption, ZipArchive",
+	"description": "The APIs AIR added after 32, for OpenFL's other targets: WebSocket, Digest, Encryption, ZipArchive",
 	"version": "0.1.0",
 	"releasenote": "First release: air.net.WebSocket (client; needs Lime 8.4, a release candidate on Lime's GitHub releases for now), air.security.Digest and Encryption, air.utils.ZipArchive and ZipEntry, checked against AIR 51.4",
 	"contributors": ["Tutez"],

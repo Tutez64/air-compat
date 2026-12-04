@@ -1,8 +1,8 @@
 # air-compat
 
-The APIs AIR added after AIR 31, for OpenFL's other targets.
+The APIs AIR added after AIR 32, for OpenFL's other targets.
 
-OpenFL keeps its API in line with AIR 31. Harman's AIR has added to it since, mostly in its own
+OpenFL keeps its API in line with AIR 32. Harman's AIR has added to it since, mostly in its own
 `air.*` package: `air.net.WebSocket`, `air.utils.ZipArchive`, `air.security.Digest` and others.
 This library provides that package as AIR has it, on Lime's native targets and HTML5, so code
 written for AIR 50 and later builds there unchanged. In AIR itself, the runtime's classes apply and
